@@ -1,0 +1,203 @@
+<!-- src/app/admin/components/admin-news/admin-news.component.html -->
+<div class="admin-container">
+  <!-- Header -->
+  <div class="admin-header">
+    <div>
+      <h1 class="admin-title">News & Events</h1>
+      <p class="admin-subtitle">Tambah Baru</p>
+    </div>
+    <button class="btn btn-primary" (click)="openAddForm()">
+      <span class="btn-icon">➕</span> Tambah Baru
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label for="search">Cari:</label>
+      <input 
+        type="text" 
+        id="search"
+        class="form-input"
+        placeholder="Cari judul atau deskripsi..." 
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()">
+    </div>
+    
+    <div class="filter-group">
+      <label for="category">Kategori:</label>
+      <select 
+        id="category"
+        class="form-select"
+        [(ngModel)]="filterCategory"
+        (ngModelChange)="onFilterChange()">
+        <option value="all">Semua</option>
+        <option value="news">News</option>
+        <option value="event">Event</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Judul</th>
+          <th>Kategori</th>
+          <th>Tanggal</th>
+          <th>Publish</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredNewsEvents">
+          <td>
+            <div class="item-title">{{ item.title }}</div>
+            <div class="item-desc" *ngIf="item.shortDescription">
+              {{ item.shortDescription | slice:0:80 }}{{ item.shortDescription.length > 80 ? '...' : '' }}
+            </div>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="getCategoryBadgeClass(item.category)">
+              {{ getCategoryLabel(item.category) }}
+            </span>
+          </td>
+          <td>{{ formatDate(item.date) }}</td>
+          <td>
+            <span class="badge" [ngClass]="item.isPublished ? 'badge-success' : 'badge-warning'">
+              {{ item.isPublished ? 'Yes' : 'No' }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button 
+                class="btn-action btn-edit" 
+                (click)="openEditForm(item)"
+                title="Edit">
+                Edit
+              </button>
+              <button 
+                class="btn-action btn-toggle"
+                (click)="togglePublish(item)"
+                title="Toggle Publish">
+                {{ item.isPublished ? '👁️' : '🚫' }}
+              </button>
+              <button 
+                class="btn-action btn-delete" 
+                (click)="deleteItem(item.id)"
+                title="Hapus">
+                Hapus
+              </button>
+            </div>
+          </td>
+        </tr>
+        
+        <tr *ngIf="filteredNewsEvents.length === 0">
+          <td colspan="5" class="text-center empty-state">
+            <p>Tidak ada data yang ditemukan</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Form Modal -->
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ isEditMode ? 'Edit' : 'Tambah' }} News/Event</h2>
+        <button class="btn-close" (click)="closeForm()">✕</button>
+      </div>
+      
+      <form class="modal-body" (ngSubmit)="saveItem()">
+        <div class="form-group">
+          <label for="title">Judul <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="title"
+            class="form-input"
+            [(ngModel)]="currentItem.title"
+            name="title"
+            required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Kategori <span class="required">*</span></label>
+            <select 
+              id="category"
+              class="form-select"
+              [(ngModel)]="currentItem.category"
+              name="category"
+              required>
+              <option value="news">News</option>
+              <option value="event">Event</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Tanggal <span class="required">*</span></label>
+            <input 
+              type="date" 
+              id="date"
+              class="form-input"
+              [(ngModel)]="currentItem.date"
+              name="date"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">URL Gambar</label>
+          <input 
+            type="text" 
+            id="image"
+            class="form-input"
+            [(ngModel)]="currentItem.image"
+            name="image"
+            placeholder="https://example.com/image.jpg">
+        </div>
+
+        <div class="form-group">
+          <label for="shortDescription">Deskripsi Singkat</label>
+          <textarea 
+            id="shortDescription"
+            class="form-textarea"
+            [(ngModel)]="currentItem.shortDescription"
+            name="shortDescription"
+            rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="content">Konten Lengkap</label>
+          <textarea 
+            id="content"
+            class="form-textarea"
+            [(ngModel)]="currentItem.content"
+            name="content"
+            rows="6"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="currentItem.isPublished"
+              name="isPublished">
+            <span>Publish sekarang</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeForm()">
+            Batal
+          </button>
+          <button type="submit" class="btn btn-primary">
+            {{ isEditMode ? 'Update' : 'Simpan' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

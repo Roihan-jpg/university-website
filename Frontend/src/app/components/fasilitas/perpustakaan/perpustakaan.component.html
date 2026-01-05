@@ -1,0 +1,169 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Perpustakaan PSDKU Polinema</h1>
+      <p>Pusat Sumber Belajar dan Informasi</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Quick Access Cards -->
+    <section class="quick-access-section">
+      <div class="quick-access-grid">
+        <a 
+          *ngFor="let access of quickAccess; let i = index" 
+          [href]="access.link" 
+          class="quick-access-card"
+          [attr.data-index]="i">
+          <div class="quick-icon">{{ access.icon }}</div>
+          <h3>{{ access.title }}</h3>
+          <p>{{ access.description }}</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Library -->
+    <section class="content-section about-library">
+      <div class="library-description">
+        <h2 class="section-title">
+          <span class="title-icon">📖</span>
+          Tentang Perpustakaan
+        </h2>
+        <p>Perpustakaan PSDKU Polinema Lumajang merupakan jantung kegiatan akademik kampus yang menyediakan berbagai koleksi buku, jurnal, dan sumber belajar digital untuk mendukung proses pembelajaran dan penelitian sivitas akademika.</p>
+        
+        <p>Dengan koleksi lebih dari 15.000 judul buku, ratusan jurnal ilmiah, dan akses ke berbagai database internasional, perpustakaan kami berkomitmen untuk menyediakan informasi berkualitas dan terkini bagi mahasiswa, dosen, dan peneliti.</p>
+
+        <p>Fasilitas modern yang kami sediakan meliputi ruang baca yang nyaman, area diskusi kelompok, computer area dengan akses internet cepat, dan layanan peminjaman online yang memudahkan akses ke berbagai sumber belajar.</p>
+      </div>
+
+      <!-- Stats Box -->
+      <div class="stats-box-library">
+        <h3>Statistik Koleksi</h3>
+        <div class="stats-items">
+          <div class="stat-item-lib" *ngFor="let stat of stats; let i = index" [attr.data-index]="i">
+            <div class="stat-icon-lib">{{ stat.icon }}</div>
+            <div class="stat-number-lib">{{ stat.value }}</div>
+            <div class="stat-label-lib">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book Categories - LIBRARY THEMED -->
+    <section class="content-section book-categories-section">
+      <h2 class="section-title">
+        <span class="title-icon">📚</span>
+        Kategori Koleksi
+      </h2>
+      
+      <div class="book-shelf">
+        <div 
+          class="book-spine" 
+          *ngFor="let book of bookCategories; let i = index"
+          [attr.data-index]="i"
+          [style.background-color]="book.color">
+          <div class="book-icon">{{ book.icon }}</div>
+          <div class="book-title">{{ book.kategori }}</div>
+          <div class="book-count">{{ book.jumlah }} buku</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collections - Card Catalog Style -->
+    <section class="content-section collections-section">
+      <h2 class="section-title">
+        <span class="title-icon">🗂️</span>
+        Koleksi Perpustakaan
+      </h2>
+      
+      <div class="catalog-grid">
+        <div class="catalog-card" *ngFor="let collection of collections; let i = index" [attr.data-index]="i">
+          <div class="catalog-header">
+            <div class="catalog-icon">{{ collection.icon }}</div>
+            <h3>{{ collection.nama }}</h3>
+          </div>
+          <p class="catalog-desc">{{ collection.deskripsi }}</p>
+          <ul class="catalog-list">
+            <li *ngFor="let item of collection.items">{{ item }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="content-section services-section">
+      <h2 class="section-title">
+        <span class="title-icon">🔧</span>
+        Layanan Perpustakaan
+      </h2>
+      
+      <div class="services-grid">
+        <div class="service-card" *ngFor="let service of services; let i = index" [attr.data-index]="i">
+          <div class="service-number">{{ service.number }}</div>
+          <h3>{{ service.nama }}</h3>
+          <p>{{ service.deskripsi }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operating Hours & Contact -->
+    <section class="content-section hours-contact-section">
+      <div class="hours-box">
+        <h2>
+          <span class="icon">🕐</span>
+          Jam Operasional
+        </h2>
+        <div class="hours-table">
+          <div class="hours-row" *ngFor="let hour of operatingHours">
+            <div class="hours-day">{{ hour.hari }}</div>
+            <div class="hours-time">{{ hour.jam }}</div>
+          </div>
+          <p class="hours-note">* Jam operasional dapat berubah saat periode ujian</p>
+        </div>
+      </div>
+
+      <div class="contact-box-lib">
+        <h2>
+          <span class="icon">📞</span>
+          Kontak Perpustakaan
+        </h2>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <strong>Alamat</strong>
+            <p>Gedung Perpustakaan Lantai 2-3<br>PSDKU Polinema Lumajang<br>Jl. Soekarno Hatta No. 9 Lumajang</p>
+          </div>
+          <div class="contact-detail">
+            <strong>Telepon</strong>
+            <p>(0334) 888999 ext. 104</p>
+          </div>
+          <div class="contact-detail">
+            <strong>Email</strong>
+            <p>perpustakaan&#64;polinema.ac.id</p>
+          </div>
+        </div>
+        <a href="#" class="btn btn-primary">Hubungi Kami</a>
+      </div>
+    </section>
+
+    <!-- Library Rules -->
+    <section class="content-section rules-section">
+      <h2 class="section-title">
+        <span class="title-icon">📋</span>
+        Tata Tertib Perpustakaan
+      </h2>
+      
+      <div class="rules-grid">
+        <div class="rule-card" *ngFor="let rule of rules; let i = index" [attr.data-index]="i">
+          <span class="rule-icon">{{ rule.icon }}</span>
+          <p>{{ rule.text }}</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

@@ -1,0 +1,132 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
+    <!-- FOOTER - Design from ITB-REDESAIN with Blue color scheme -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <!-- KOLOM 1: INFO KAMPUS -->
+          <div class="footer-about">
+            <h3>POLITEKNIK NEGERI MALANG</h3>
+            <p class="footer-subtitle">PSDKU Kabupaten Lumajang</p>
+            <p>
+              Program Studi Di Luar Kampus Utama (PSDKU) Lumajang adalah bagian
+              dari Politeknik Negeri Malang yang memberikan pendidikan vokasi
+              berkualitas di daerah Lumajang, Jawa Timur.
+            </p>
+            <div class="footer-contact-info">
+              <p><strong>Alamat:</strong></p>
+              <p>
+                Jl. Lintas Timur, Area Sawah/Kebun, Jogotrunan,<br />
+                Kec. Lumajang, Kabupaten Lumajang,<br />
+                Jawa Timur 67314
+              </p>
+              <p><strong>Telp:</strong> (0341) 404424</p>
+              <p><strong>Email:</strong> admin&#64;polinema.ac.id</p>
+            </div>
+
+            <!-- Jam Kerja -->
+            <div class="working-hours">
+              <h4>JAM KERJA</h4>
+              <p>Senin - Jumat: 07:00 - 16:00 WIB</p>
+            </div>
+          </div>
+
+          <!-- KOLOM 2: PROGRAM STUDI -->
+          <div class="footer-links">
+            <h3>Program Studi</h3>
+            <ul>
+              <li>
+                <a routerLink="/programs/4" [queryParams]="{ dept: 'tro' }"
+                  >D-IV Teknologi Rekayasa Otomotif</a
+                >
+              </li>
+              <li>
+                <a routerLink="/programs/3" [queryParams]="{ dept: 'sipil' }"
+                  >D-III Teknologi Sipil</a
+                >
+              </li>
+              <li>
+                <a routerLink="/programs/2" [queryParams]="{ dept: 'akuntansi' }"
+                  >D-III Akuntansi</a
+                >
+              </li>
+              <li>
+                <a routerLink="/programs/1" [queryParams]="{ dept: 'ti' }"
+                  >D-III Teknologi Informasi</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- KOLOM 3: LAYANAN -->
+          <div class="footer-links">
+            <h3>Layanan</h3>
+            <ul>
+              <li><a routerLink="/portal">SIAKAD</a></li>
+              <li>
+                <a href="https://elearning.polinema.ac.id" target="_blank"
+                  >E-Learning</a
+                >
+              </li>
+              <li><a href="/fasilitas/perpustakaan" target="_blank">E-Library</a></li>
+              <li><a routerLink="/research">Repository</a></li>
+              <li><a routerLink="/research">Portal Jurnal</a></li>
+            </ul>
+          </div>
+
+          <!-- KOLOM 4: INFORMASI & PETA -->
+          <div class="footer-links">
+            <h3>Informasi</h3>
+            <ul>
+              <li><a routerLink="/about">Tentang Kami</a></li>
+              <li><a routerLink="/news-events">Berita</a></li>
+              <li><a routerLink="/admissions">Pendaftaran</a></li>
+              <li><a routerLink="/contact">Kontak</a></li>
+            </ul>
+
+            <!-- Mini Map -->
+            <div class="footer-map">
+              <h4>Lokasi Kami</h4>
+              <div class="map-wrapper">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3949.6230829571164!2d113.24050072488625!3d-8.13979844189023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1spolinema%20psdku%20lumajang!5e0!3m2!1sid!2sid!4v1764573377546!5m2!1sid!2sid"
+                  width="100%"
+                  height="150"
+                  style="border:0;"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                >
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media Links -->
+        <div class="footer-social">
+      <a href="https://www.facebook.com/share/1AE1QtLwiT/" target="_blank" class="social-link" aria-label="Facebook">
+        <span class="social-icon">
+          <i class="fab fa-facebook-f"></i>
+        </span>
+      </a>
+      <a href="https://www.instagram.com/polinema.lumajang.official?igsh=MXU2bGRoZG94NWM0NA==" target="_blank" class="social-link" aria-label="Instagram">
+        <span class="social-icon">
+          <i class="fab fa-instagram"></i>
+        </span>
+      </a>
+      <a href="https://youtube.com/@psdkupolinemadikampuslumajang?si=Ho03R-rpzcNYBmvE" target="_blank" class="social-link" aria-label="YouTube">
+        <span class="social-icon">
+          <i class="fab fa-youtube"></i>
+        </span>
+      </a>
+    </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>
+            &copy; {{ currentYear }} Politeknik Negeri Malang - PSDKU Lumajang.
+            All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>

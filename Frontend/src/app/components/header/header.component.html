@@ -1,0 +1,273 @@
+<!-- header.component.html -->
+<!-- Design migrated from ITB-REDESAIN with Blue color scheme -->
+
+<!-- Skip link untuk aksesibilitas -->
+<a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+<!-- HEADER TOP BAR -->
+<div class="header-top">
+  <div class="header-top-container">
+    <div class="header-top-left">
+      <span>📞 (0341) 404424</span>
+      <span>✉️ admin&#64;polinema.ac.id</span>
+    </div>
+    <div class="header-top-right">
+      <a routerLink="/portal">SIAKAD</a>
+      <a href="https://elearning.polinema.ac.id" target="_blank">E-Learning</a>
+      <a href="#" target="_blank">E-Library</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER MAIN -->
+<header class="header-main" role="banner">
+  <div class="header-main-container">
+    <div class="logo-section">
+      <div class="logo">
+        <img
+          src="https://bloguna.com/wp-content/uploads/2025/06/Logo-Polinema-Politeknik-Negeri-Malang-Format-CDR-PNG-SVG-2048x2048.webp"
+          alt="Logo POLINEMA"
+        />
+      </div>
+      <div class="logo-text" routerLink="/src/app/components/home" style="cursor: pointer;">
+        <h1>POLITEKNIK NEGERI MALANG</h1>
+        <p>PSDKU Kabupaten Lumajang</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/admissions" class="btn btn-primary">PMB 2025</a>
+    </div>
+  </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="navigation" role="navigation" aria-label="Navigasi utama">
+  <div class="nav-container">
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a
+          routerLink="/"
+          class="nav-link"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="mobileMenuOpen && closeMobileMenu()"
+          >Beranda</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/about/sejarah"
+          class="nav-link"
+          routerLinkActive="active"
+          (click)="mobileMenuOpen && closeMobileMenu()"
+          >Profil</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/programs"
+          class="nav-link"
+          routerLinkActive="active"
+          (click)="mobileMenuOpen && closeMobileMenu()"
+          >Prodi</a
+        >
+      </li>
+      <!-- Akademik Dropdown -->
+      <li class="nav-item">
+        <a href="javascript:void(0)" class="nav-link">Akademik</a>
+        <ul class="dropdown-menu">
+          <li>
+            <a routerLink="/akademik/kalender-akademik">Kalender Akademik</a>
+          </li>
+          <li><a routerLink="/akademik/kurikulum">Kurikulum</a></li>
+          <li><a routerLink="/akademik/dosen">Dosen</a></li>
+          <li><a routerLink="/akademik/beasiswa">Beasiswa</a></li>
+        </ul>
+      </li>
+      <!-- Fasilitas Dropdown -->
+      <li class="nav-item">
+        <a href="javascript:void(0)" class="nav-link">Fasilitas</a>
+        <ul class="dropdown-menu">
+          <li>
+            <a (click)="navigateWithScroll('/fasilitas/galeri-BEI')">
+              Galeri BEI
+            </a>
+          </li>
+          <li>
+            <a (click)="navigateWithScroll('/fasilitas/sentra-KI')">
+              Sentra KI
+            </a>
+          </li>
+          <li>
+            <a (click)="navigateWithScroll('/fasilitas/perpustakaan')">
+              Perpustakaan
+            </a>
+          </li>
+        </ul>
+      </li>
+      <!-- ✅ UPDATE: Kemahasiswaan Dropdown dengan routerLink yang benar -->
+      <li class="nav-item">
+        <a href="javascript:void(0)" class="nav-link">Kemahasiswaan</a>
+        <ul class="dropdown-menu">
+          <li>
+            <a routerLink="/kemahasiswaan/organisasi">Organisasi</a>
+          </li>
+          <li>
+            <a routerLink="/kemahasiswaan/ukm">UKM</a>
+          </li>
+          <li>
+            <a routerLink="/kemahasiswaan/prestasi">Prestasi</a>
+          </li>
+        </ul>
+      </li>
+      <!-- Penelitian Dropdown -->
+      <li class="nav-item">
+        <a href="javascript:void(0)" class="nav-link">Penelitian</a>
+        <ul class="dropdown-menu">
+          <li>
+            <a (click)="navigateWithScroll('/penelitian/portal-jurnal')">
+              Portal Jurnal
+            </a>
+          </li>
+          <li>
+            <a (click)="navigateWithScroll('/penelitian/repository')">
+              Repository
+            </a>
+          </li>
+          <li>
+            <a
+              (click)="navigateWithScroll('/penelitian/pengabdian-masyarakat')"
+            >
+              Pengabdian Masyarakat
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/news-events"
+          class="nav-link"
+          routerLinkActive="active"
+          (click)="mobileMenuOpen && closeMobileMenu()"
+          >Berita</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          routerLink="/contact"
+          class="nav-link"
+          routerLinkActive="active"
+          (click)="mobileMenuOpen && closeMobileMenu()"
+          >Kontak</a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Mobile Menu Button (untuk responsive) -->
+<button class="mobile-menu-btn" (click)="toggleMobileMenu()" *ngIf="isMobile">
+  <span class="hamburger-line"></span>
+  <span class="hamburger-line"></span>
+  <span class="hamburger-line"></span>
+</button>
+
+<!-- Mobile Menu Overlay -->
+<div
+  class="mobile-menu-overlay"
+  *ngIf="mobileMenuOpen"
+  [@slideDown]
+  (click)="closeMobileMenu()"
+>
+  <div class="mobile-menu-content" (click)="$event.stopPropagation()">
+    <button class="mobile-menu-close" (click)="closeMobileMenu()">✕</button>
+    <nav class="mobile-nav">
+      <a routerLink="/" (click)="closeMobileMenu(); navigateWithScroll('/')"
+        >Beranda</a
+      >
+      <a
+        routerLink="/about"
+        (click)="closeMobileMenu(); navigateWithScroll('/about')"
+        >Profil</a
+      >
+      <a
+        routerLink="/programs"
+        (click)="closeMobileMenu(); navigateWithScroll('/programs')"
+        >Program Studi</a
+      >
+      
+      <!-- Akademik menu untuk mobile -->
+      <a
+        routerLink="/akademik/kalender-akademik"
+        (click)="
+          closeMobileMenu(); navigateWithScroll('/akademik/kalender-akademik')
+        "
+        >Kalender Akademik</a
+      >
+      <a
+        routerLink="/akademik/kurikulum"
+        (click)="closeMobileMenu(); navigateWithScroll('/akademik/kurikulum')"
+        >Kurikulum</a
+      >
+      <a
+        routerLink="/akademik/dosen"
+        (click)="closeMobileMenu(); navigateWithScroll('/akademik/dosen')"
+        >Dosen</a
+      >
+      <a
+        routerLink="/akademik/beasiswa"
+        (click)="closeMobileMenu(); navigateWithScroll('/akademik/beasiswa')"
+        >Beasiswa</a
+      >
+      
+      <!-- ✅ BARU: Kemahasiswaan menu untuk mobile -->
+      <a
+        routerLink="/kemahasiswaan/organisasi"
+        (click)="closeMobileMenu(); navigateWithScroll('/kemahasiswaan/organisasi')"
+        >Organisasi Mahasiswa</a
+      >
+      <a
+        routerLink="/kemahasiswaan/ukm"
+        (click)="closeMobileMenu(); navigateWithScroll('/kemahasiswaan/ukm')"
+        >Unit Kegiatan Mahasiswa</a
+      >
+      <a
+        routerLink="/kemahasiswaan/prestasi"
+        (click)="closeMobileMenu(); navigateWithScroll('/kemahasiswaan/prestasi')"
+        >Prestasi Mahasiswa</a
+      >
+      
+      <a
+        routerLink="/news-events"
+        (click)="closeMobileMenu(); navigateWithScroll('/news-events')"
+        >Berita</a
+      >
+      <a
+        routerLink="/campus-life"
+        (click)="closeMobileMenu(); navigateWithScroll('/campus-life')"
+        >Kehidupan Kampus</a
+      >
+      <a
+        routerLink="/research"
+        (click)="closeMobileMenu(); navigateWithScroll('/research')"
+        >Penelitian</a
+      >
+      <a
+        routerLink="/admissions"
+        (click)="closeMobileMenu(); navigateWithScroll('/admissions')"
+        >Pendaftaran</a
+      >
+      <a
+        routerLink="/contact"
+        (click)="closeMobileMenu(); navigateWithScroll('/contact')"
+        >Kontak</a
+      >
+      <a
+        routerLink="/portal"
+        (click)="closeMobileMenu(); navigateWithScroll('/portal')"
+        class="btn btn-primary mt-4"
+        >Portal Mahasiswa</a
+      >
+    </nav>
+  </div>
+</div>

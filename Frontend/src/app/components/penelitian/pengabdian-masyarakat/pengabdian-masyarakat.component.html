@@ -1,0 +1,162 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Pengabdian Masyarakat</h1>
+      <p>Tri Dharma Perguruan Tinggi - Mengabdi untuk Negeri</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Pengabdian kepada masyarakat merupakan salah satu pilar Tri Dharma Perguruan Tinggi. PSDKU Polinema Lumajang berkomitmen untuk memberikan kontribusi nyata kepada masyarakat melalui penerapan ilmu pengetahuan dan teknologi untuk kesejahteraan bersama.
+      </p>
+    </section>
+
+    <!-- Area Fokus -->
+    <section class="content-section fokus-section">
+      <h2 class="section-title">
+        <span class="title-icon">🎯</span>
+        Area Fokus Pengabdian
+      </h2>
+      
+      <div class="fokus-grid">
+        <div class="fokus-card" *ngFor="let fokus of areaFokus; let i = index" [attr.data-index]="i">
+          <div class="fokus-icon">{{ fokus.icon }}</div>
+          <h3>{{ fokus.judul }}</h3>
+          <p>{{ fokus.deskripsi }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Unggulan -->
+    <section class="content-section program-section">
+      <h2 class="section-title">
+        <span class="title-icon">⭐</span>
+        Program Unggulan
+      </h2>
+      
+      <div class="program-grid">
+        <div class="program-card" *ngFor="let program of programs; let i = index" [attr.data-index]="i">
+          <div class="program-icon">{{ program.icon }}</div>
+          <div class="program-content">
+            <div class="program-badge">{{ program.kategori }}</div>
+            <h3>{{ program.nama }}</h3>
+            <p>{{ program.deskripsi }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="content-section stats-section">
+      <h2 class="section-title">
+        <span class="title-icon">📊</span>
+        Dampak Pengabdian 2024
+      </h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats; let i = index" [attr.data-index]="i">
+          <div class="stat-icon">{{ stat.icon }}</div>
+          <div class="stat-number">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kegiatan Terbaru -->
+    <section class="content-section kegiatan-section">
+      <h2 class="section-title">
+        <span class="title-icon">📅</span>
+        Kegiatan Terbaru
+      </h2>
+      
+      <div class="kegiatan-list">
+        <div class="kegiatan-item" *ngFor="let kegiatan of kegiatanList; let i = index" [attr.data-index]="i">
+          <div class="kegiatan-date">
+            <div class="date-icon">📅</div>
+            <div class="date-text">{{ kegiatan.tanggal }}</div>
+          </div>
+          <div class="kegiatan-content">
+            <div class="kegiatan-header">
+              <h4>{{ kegiatan.judul }}</h4>
+              <span class="kegiatan-badge">{{ kegiatan.kategori }}</span>
+            </div>
+            <div class="kegiatan-meta">
+              <span class="meta-item">
+                <span class="meta-icon">📍</span>
+                {{ kegiatan.lokasi }}
+              </span>
+              <span class="meta-item">
+                <span class="meta-icon">👥</span>
+                {{ kegiatan.peserta }} peserta
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mitra Section -->
+    <section class="content-section mitra-section">
+      <h2 class="section-title">
+        <span class="title-icon">🤝</span>
+        Mitra Kerjasama
+      </h2>
+      
+      <div class="mitra-grid">
+        <div class="mitra-card" *ngFor="let m of mitra; let i = index" [attr.data-index]="i">
+          <div class="mitra-icon">{{ m.icon }}</div>
+          <div class="mitra-name">{{ m.nama }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Partnership -->
+    <section class="content-section partnership-section">
+      <div class="partnership-box">
+        <div class="partnership-icon">🤝</div>
+        <div class="partnership-content">
+          <h3>Bermitra dengan Kami</h3>
+          <p>Tertarik untuk bermitra dalam program pengabdian masyarakat? Kami terbuka untuk kerjasama dengan berbagai pihak dalam rangka memberikan manfaat lebih luas kepada masyarakat.</p>
+          <div class="partnership-contact">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <span>lppm&#64;polinema.ac.id</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📞</span>
+              <span>(0341) 404424 ext. 400</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proposal Submission -->
+    <section class="content-section proposal-section">
+      <div class="proposal-box">
+        <h3>📝 Ajukan Proposal Pengabdian Masyarakat</h3>
+        <p>Dosen yang ingin mengajukan proposal pengabdian masyarakat dapat mengunduh template dan pedoman di bawah ini:</p>
+        <div class="proposal-buttons">
+          <a href="#" class="btn btn-primary">
+            <span>📥 Download Template Proposal</span>
+          </a>
+          <a href="#" class="btn btn-outline">
+            <span>📖 Pedoman Pengabdian</span>
+          </a>
+        </div>
+        <p class="proposal-note">
+          <strong>Periode Pengajuan:</strong> Gelombang 1 (Januari-Februari) | Gelombang 2 (Juli-Agustus)
+        </p>
+      </div>
+    </section>
+
+  </div>
+</main>

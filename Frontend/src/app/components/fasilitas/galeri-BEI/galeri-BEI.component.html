@@ -1,0 +1,204 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Galeri Investasi BEI</h1>
+      <p>Pojok Bursa Efek Indonesia PSDKU Polinema Lumajang</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Galeri Investasi BEI PSDKU Polinema Lumajang merupakan kerjasama antara Bursa Efek Indonesia, Perusahaan Sekuritas, dan PSDKU Polinema Lumajang. Galeri ini berfungsi sebagai sarana edukasi pasar modal dan tempat praktik investasi bagi mahasiswa dan masyarakat umum. Didirikan pada tahun 2018, Galeri Investasi ini menjadi pionir edukasi pasar modal di wilayah Lumajang dan sekitarnya.
+      </p>
+    </section>
+
+    <!-- Photo Gallery Section - MAIN FEATURE -->
+    <section class="content-section gallery-section">
+      <h2 class="section-title">
+        <span class="title-icon">📸</span>
+        Galeri Foto
+      </h2>
+
+      <!-- Category Filter -->
+      <div class="gallery-filter">
+        <button 
+          *ngFor="let cat of categories" 
+          class="filter-btn"
+          [class.active]="activeCategory === cat"
+          (click)="setCategory(cat)">
+          {{ cat }}
+        </button>
+      </div>
+
+      <!-- Photo Grid -->
+      <div class="photo-grid">
+        <div 
+          class="photo-item" 
+          *ngFor="let image of getFilteredImages(); let i = index"
+          [attr.data-index]="i"
+          (click)="openLightbox(image, i)">
+          <img [src]="image.url" [alt]="image.title" loading="lazy">
+          <div class="photo-overlay">
+            <div class="photo-info">
+              <h4>{{ image.title }}</h4>
+              <p>{{ image.description }}</p>
+              <span class="photo-category">{{ image.category }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" *ngIf="lightboxOpen" (click)="closeLightbox()">
+      <button class="lightbox-close" (click)="closeLightbox()">✕</button>
+      <button class="lightbox-prev" (click)="prevImage(); $event.stopPropagation()">‹</button>
+      <button class="lightbox-next" (click)="nextImage(); $event.stopPropagation()">›</button>
+      
+      <div class="lightbox-content" (click)="$event.stopPropagation()">
+        <img [src]="lightboxImage?.url" [alt]="lightboxImage?.title">
+        <div class="lightbox-caption">
+          <h3>{{ lightboxImage?.title }}</h3>
+          <p>{{ lightboxImage?.description }}</p>
+          <span class="lightbox-category">{{ lightboxImage?.category }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partners Section -->
+    <section class="content-section partner-section">
+      <h2 class="section-title">
+        <span class="title-icon">🤝</span>
+        Mitra Kerjasama
+      </h2>
+      
+      <div class="partner-grid">
+        <div class="partner-card" *ngFor="let partner of partners; let i = index" [attr.data-index]="i">
+          <div class="partner-icon">{{ partner.icon }}</div>
+          <h3>{{ partner.nama }}</h3>
+          <p>{{ partner.deskripsi }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="content-section facility-section">
+      <h2 class="section-title">
+        <span class="title-icon">🏢</span>
+        Fasilitas
+      </h2>
+      
+      <div class="facility-grid">
+        <div class="facility-card" *ngFor="let facility of facilities; let i = index" [attr.data-index]="i">
+          <div class="facility-icon">{{ facility.icon }}</div>
+          <h3>{{ facility.nama }}</h3>
+          <p>{{ facility.deskripsi }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="content-section service-section">
+      <h2 class="section-title">
+        <span class="title-icon">💼</span>
+        Layanan
+      </h2>
+      
+      <div class="service-list">
+        <div class="service-item" *ngFor="let service of services; let i = index" [attr.data-index]="i">
+          <div class="service-icon">{{ service.icon }}</div>
+          <div class="service-content">
+            <h3>{{ service.nama }}</h3>
+            <p>{{ service.deskripsi }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="content-section program-section">
+      <h2 class="section-title">
+        <span class="title-icon">📅</span>
+        Program Kegiatan
+      </h2>
+      
+      <div class="program-grid">
+        <div class="program-card" *ngFor="let program of programs; let i = index" [attr.data-index]="i">
+          <h3>{{ program.nama }}</h3>
+          <p>{{ program.deskripsi }}</p>
+          <span class="program-schedule">{{ program.jadwal }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="content-section stats-section">
+      <h2 class="section-title">
+        <span class="title-icon">📊</span>
+        Pencapaian
+      </h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats; let i = index" [attr.data-index]="i">
+          <div class="stat-icon">{{ stat.icon }}</div>
+          <div class="stat-number">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operating Hours -->
+    <section class="content-section hours-section">
+      <h2 class="section-title">
+        <span class="title-icon">🕐</span>
+        Jam Operasional
+      </h2>
+      
+      <div class="hours-grid">
+        <div class="hours-card">
+          <h4>Senin - Jumat</h4>
+          <p>08.00 - 16.00 WIB</p>
+          <small>(Sesuai jam bursa)</small>
+        </div>
+        <div class="hours-card">
+          <h4>Sabtu</h4>
+          <p>08.00 - 12.00 WIB</p>
+          <small>(Hanya layanan edukasi)</small>
+        </div>
+        <div class="hours-card">
+          <h4>Minggu & Libur</h4>
+          <p>Tutup</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="content-section contact-section">
+      <div class="contact-box">
+        <h3>📍 Lokasi & Kontak</h3>
+        <p><strong>Galeri Investasi BEI PSDKU Polinema Lumajang</strong></p>
+        <p>Gedung C Lantai 1, PSDKU Polinema Lumajang</p>
+        <p>Jl. Soekarno Hatta No. 9 Lumajang</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>(0334) 888999 ext. 301</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <span>galeri-bei&#64;polinema.ac.id</span>
+          </div>
+        </div>
+        <a href="#" class="btn btn-primary">Daftar Jadi Investor</a>
+      </div>
+    </section>
+
+  </div>
+</main>

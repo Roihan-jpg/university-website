@@ -1,0 +1,91 @@
+<!-- about.component.html -->
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="page-header-container">
+    <div class="page-header-content">
+      <h1>PROFIL</h1>
+      <p>Mengenal Lebih Dekat Politeknik Negeri Malang - PSDKU Lumajang</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    <div class="content-wrapper">
+      
+      <!-- MAIN CONTENT AREA (Router Outlet) -->
+      <article class="main-content">
+        <router-outlet></router-outlet>
+      </article>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-widget">
+          <h3>Profil Lainnya</h3>
+          <ul class="sidebar-links">
+            <li>
+              <a routerLink="/about/sejarah" 
+                 routerLinkActive="active"
+                 [routerLinkActiveOptions]="{exact: false}">
+                Sejarah
+              </a>
+            </li>
+            <li>
+              <a routerLink="/about/visi-misi" 
+                 routerLinkActive="active"
+                 [routerLinkActiveOptions]="{exact: false}">
+                Visi & Misi
+              </a>
+            </li>
+            <li>
+              <a routerLink="/about/struktur" 
+                 routerLinkActive="active"
+                 [routerLinkActiveOptions]="{exact: false}">
+                Struktur Organisasi
+              </a>
+            </li>
+            <li>
+              <a routerLink="/about/akreditasi" 
+                 routerLinkActive="active"
+                 [routerLinkActiveOptions]="{exact: false}">
+                Akreditasi
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3>Fakta Singkat</h3>
+          <div class="fact-box">
+            <div class="fact-item">
+              <strong>Didirikan</strong>
+              <span>1985</span>
+            </div>
+            <div class="fact-item">
+              <strong>Status</strong>
+              <span>Institut Terakreditasi</span>
+            </div>
+            <div class="fact-item">
+              <strong>Alumni</strong>
+              <span>10,000+</span>
+            </div>
+            <div class="fact-item">
+              <strong>Program Studi</strong>
+              <span>4 Program</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget cta-widget">
+          <div class="cta-box">
+            <h4>Bergabung Bersama Kami</h4>
+            <p>Jadilah bagian dari komunitas POLINEMA dan wujudkan masa depan cemerlang</p>
+            <a routerLink="/admissions" class="btn btn-primary btn-block">Daftar Sekarang</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>

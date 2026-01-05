@@ -1,0 +1,492 @@
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(
+    135deg,
+    var(--blue-primary) 0%,
+    var(--blue-dark) 100%
+  );
+  color: var(--white);
+  padding: 100px 20px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.8s ease;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-section h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s ease 0.2s backwards;
+}
+
+.hero-section p {
+  font-size: 20px;
+  opacity: 0.9;
+  animation: fadeInUp 0.8s ease 0.4s backwards;
+}
+
+/* Content Section Styling with Animation */
+.content-section {
+  margin: 60px auto;
+  max-width: 1200px;
+  padding: 0 20px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.content-section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.content-section:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.content-section:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.content-section:nth-child(5) {
+  animation-delay: 0.8s;
+}
+
+.content-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--gold-accent);
+  position: relative;
+  display: inline-block;
+  animation: slideInLeft 0.8s ease;
+}
+
+.content-section h2::before {
+  content: "📋";
+  margin-right: 12px;
+  font-size: 28px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.content-section h2::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--blue-primary) 0%,
+    var(--gold-accent) 100%
+  );
+  animation: expandWidth 1.5s ease forwards;
+  animation-delay: 0.5s;
+}
+
+/* Contact Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.contact-card {
+  background: var(--white);
+  border: 2px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.contact-card:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.contact-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.contact-card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.contact-card:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--blue-primary),
+    var(--gold-accent),
+    var(--blue-primary)
+  );
+  background-size: 200% 100%;
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+  z-index: 10;
+}
+
+.contact-card:hover::before {
+  transform: scaleX(1);
+  animation: borderFlow 2s linear infinite;
+}
+
+.contact-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 58, 138, 0.1),
+    transparent
+  );
+  transition: left 0.7s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.contact-card:hover::after {
+  left: 100%;
+}
+
+.contact-card:hover {
+  border-color: var(--blue-primary);
+  transform: translateY(-10px) translateZ(20px);
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2),
+    0 10px 20px rgba(245, 158, 11, 0.1);
+}
+
+.contact-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  display: inline-block;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.contact-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin-bottom: 15px;
+}
+
+.contact-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+
+.contact-card a {
+  color: var(--blue-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.contact-card a:hover {
+  color: var(--gold-accent);
+  text-decoration: underline;
+}
+
+.contact-note {
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* Map Container */
+.map-container {
+  margin-top: 30px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 3px solid var(--light-gray);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+
+.map-container:hover {
+  border-color: var(--blue-primary);
+  box-shadow: 0 10px 30px rgba(30, 58, 138, 0.2);
+}
+
+.map-container iframe {
+  display: block;
+  width: 100%;
+}
+
+/* Working Hours Card */
+.working-hours-card {
+  background: linear-gradient(
+    135deg,
+    var(--blue-primary) 0%,
+    var(--blue-dark) 100%
+  );
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  margin-top: 30px;
+  color: var(--white);
+}
+
+.hours-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--gold-accent);
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: fadeInLeft 0.6s ease forwards;
+}
+
+.hours-item:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.hours-item:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.hours-item:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.hours-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(10px);
+}
+
+.hours-item .day {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hours-item .time {
+  font-size: 18px;
+  color: var(--gold-accent);
+  font-weight: 500;
+}
+
+/* Social Grid */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.social-card {
+  background: var(--white);
+  border: 2px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--black);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.social-card:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.social-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.social-card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.social-card:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.social-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--blue-primary),
+    var(--gold-accent),
+    var(--blue-primary)
+  );
+  background-size: 200% 100%;
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+  z-index: 10;
+}
+
+.social-card:hover::before {
+  transform: scaleX(1);
+  animation: borderFlow 2s linear infinite;
+}
+
+.social-card:hover {
+  border-color: var(--blue-primary);
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2),
+    0 10px 20px rgba(245, 158, 11, 0.1);
+}
+
+.social-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.social-card:hover .social-icon {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.social-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin-bottom: 10px;
+}
+
+.social-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes borderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 32px;
+  }
+
+  .hero-section p {
+    font-size: 16px;
+  }
+
+  .content-section h2 {
+    font-size: 24px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hours-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}

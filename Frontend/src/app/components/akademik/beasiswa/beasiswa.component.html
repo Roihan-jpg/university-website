@@ -1,0 +1,148 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Beasiswa</h1>
+      <p>Program Bantuan Pendidikan untuk Mahasiswa Berprestasi</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        PSDKU Polinema Lumajang berkomitmen untuk memberikan akses pendidikan tinggi yang berkualitas kepada seluruh lapisan masyarakat. Berbagai program beasiswa tersedia untuk mahasiswa berprestasi maupun yang membutuhkan bantuan finansial.
+      </p>
+    </section>
+
+    <!-- Beasiswa Grid -->
+    <section class="content-section beasiswa-section">
+      <h2 class="section-title">
+        <span class="title-icon">💡</span>
+        Program Beasiswa
+      </h2>
+      
+      <div class="beasiswa-grid">
+        <div class="beasiswa-card" 
+             *ngFor="let beasiswa of beasiswaList; let i = index" 
+             [class.featured]="beasiswa.featured"
+             [attr.data-index]="i">
+          
+          <div class="beasiswa-badge">{{ beasiswa.kategori }}</div>
+          <div class="beasiswa-icon">{{ beasiswa.icon }}</div>
+          
+          <h3>{{ beasiswa.nama }}</h3>
+          <p class="beasiswa-desc">{{ beasiswa.deskripsi }}</p>
+          
+          <div class="beasiswa-benefits">
+            <h4>Manfaat:</h4>
+            <ul>
+              <li *ngFor="let manfaat of beasiswa.manfaat">{{ manfaat }}</li>
+            </ul>
+          </div>
+          
+          <div class="beasiswa-requirements">
+            <h4>Syarat:</h4>
+            <ul>
+              <li *ngFor="let syarat of beasiswa.syarat">{{ syarat }}</li>
+            </ul>
+          </div>
+          
+          <a [href]="beasiswa.link" class="btn" 
+             [class.btn-primary]="beasiswa.featured"
+             [class.btn-outline]="!beasiswa.featured">
+            {{ beasiswa.featured ? 'Daftar Sekarang' : 'Selengkapnya' }}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alur Pendaftaran -->
+    <section class="content-section alur-section">
+      <h2 class="section-title">
+        <span class="title-icon">📋</span>
+        Alur Pendaftaran Beasiswa
+      </h2>
+      
+      <div class="alur-timeline">
+        <div class="alur-item" *ngFor="let alur of alurPendaftaran; let i = index" [attr.data-index]="i">
+          <div class="alur-number">{{ alur.step }}</div>
+          <div class="alur-content">
+            <h4>{{ alur.title }}</h4>
+            <p>{{ alur.description }}</p>
+          </div>
+          <div class="alur-connector" *ngIf="i < alurPendaftaran.length - 1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dokumen Section -->
+    <section class="content-section dokumen-section">
+      <h2 class="section-title">
+        <span class="title-icon">📁</span>
+        Dokumen Umum yang Diperlukan
+      </h2>
+      
+      <div class="dokumen-grid">
+        <div class="dokumen-item" *ngFor="let dok of dokumenList; let i = index" [attr.data-index]="i">
+          <span class="dokumen-icon">{{ dok.icon }}</span>
+          <span class="dokumen-nama">{{ dok.nama }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Kontak -->
+    <section class="content-section kontak-section">
+      <h2 class="section-title">
+        <span class="title-icon">📞</span>
+        Informasi Lebih Lanjut
+      </h2>
+      
+      <div class="kontak-grid">
+        <div class="kontak-card">
+          <div class="kontak-icon">📍</div>
+          <h4>Sekretariat Beasiswa</h4>
+          <p>Gedung Rektorat Lt. 2, Ruang Kemahasiswaan</p>
+          <p>PSDKU Polinema Lumajang</p>
+        </div>
+        
+        <div class="kontak-card">
+          <div class="kontak-icon">📞</div>
+          <h4>Hubungi Kami</h4>
+          <p>Telp: (0341) 404424 ext. 205</p>
+          <p>Email: beasiswa&#64;polinema.ac.id</p>
+        </div>
+        
+        <div class="kontak-card">
+          <div class="kontak-icon">🕐</div>
+          <h4>Jam Layanan</h4>
+          <p>Senin - Jumat: 08.00 - 16.00 WIB</p>
+          <p>Sabtu: 08.00 - 12.00 WIB</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="content-section cta-beasiswa-section">
+      <div class="cta-beasiswa-box">
+        <div class="cta-beasiswa-content">
+          <h3>Ada Pertanyaan Tentang Beasiswa?</h3>
+          <p>Tim kami siap membantu Anda. Jangan ragu untuk menghubungi kami melalui email atau datang langsung ke sekretariat beasiswa.</p>
+          <div class="cta-buttons">
+            <a href="mailto:beasiswa@polinema.ac.id" class="btn btn-primary">
+              <span>Kirim Email</span>
+            </a>
+            <a href="#" class="btn btn-outline">
+              <span>FAQ Beasiswa</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

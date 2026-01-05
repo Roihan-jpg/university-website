@@ -1,0 +1,125 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Dosen</h1>
+      <p>Tenaga Pengajar Profesional PSDKU Lumajang</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Dosen-dosen kami adalah tenaga pengajar profesional dengan kualifikasi akademik yang tinggi dan berpengalaman di bidangnya. Mereka berkomitmen untuk memberikan pendidikan berkualitas dan membimbing mahasiswa mencapai potensi terbaik mereka.
+      </p>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats; let i = index" [attr.data-index]="i">
+          <div class="stat-icon">{{ stat.icon }}</div>
+          <div class="stat-content">
+            <div class="stat-number">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+      <div class="filter-container">
+        <h3 class="filter-title">Filter berdasarkan Program Studi:</h3>
+        <div class="filter-buttons">
+          <button 
+            class="filter-btn" 
+            [class.active]="activeFilter === 'all'"
+            (click)="setFilter('all')">
+            Semua
+          </button>
+          <button 
+            class="filter-btn" 
+            [class.active]="activeFilter === 'informatika'"
+            (click)="setFilter('informatika')">
+            Informatika
+          </button>
+          <button 
+            class="filter-btn" 
+            [class.active]="activeFilter === 'akuntansi'"
+            (click)="setFilter('akuntansi')">
+            Akuntansi
+          </button>
+          <button 
+            class="filter-btn" 
+            [class.active]="activeFilter === 'manajemen'"
+            (click)="setFilter('manajemen')">
+            Manajemen
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dosen Grid -->
+    <section class="content-section dosen-section">
+      <div class="dosen-grid">
+        <div class="dosen-card" *ngFor="let dosen of filteredDosen; let i = index" [attr.data-index]="i">
+          <div class="dosen-photo">
+            <div class="photo-placeholder">👤</div>
+            <div class="dosen-badge">{{ dosen.jabatan }}</div>
+          </div>
+          <div class="dosen-info">
+            <h3 class="dosen-nama">{{ dosen.nama }}</h3>
+            <p class="dosen-nidn">NIDN: {{ dosen.nidn }}</p>
+            <p class="dosen-pendidikan">{{ dosen.pendidikan }}</p>
+            
+            <div class="dosen-expertise">
+              <h4>Bidang Keahlian:</h4>
+              <div class="expertise-tags">
+                <span class="expertise-tag" *ngFor="let exp of dosen.expertise">{{ exp }}</span>
+              </div>
+            </div>
+            
+            <div class="dosen-contact">
+              <a [href]="'mailto:' + dosen.email" class="contact-link">
+                <span class="contact-icon">📧</span>
+                <span>Email</span>
+              </a>
+              <a [href]="dosen.scholar" class="contact-link" target="_blank">
+                <span class="contact-icon">📚</span>
+                <span>Google Scholar</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="filteredDosen.length === 0">
+        <div class="empty-icon">🔍</div>
+        <p>Tidak ada dosen yang ditemukan</p>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="content-section cta-section">
+      <div class="cta-box">
+        <div class="cta-icon">💼</div>
+        <div class="cta-content">
+          <h3>Bergabung Sebagai Dosen?</h3>
+          <p>Kami membuka kesempatan bagi tenaga pengajar profesional untuk bergabung dengan tim kami. Kirimkan CV dan portfolio Anda melalui email recruitment.</p>
+          <a href="mailto:recruitment@polinema.ac.id" class="btn btn-primary">
+            <span>Kirim Lamaran</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

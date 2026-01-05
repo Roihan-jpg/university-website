@@ -1,0 +1,198 @@
+/* about.component.css */
+
+/* Page Header - Blue Gradient */
+.page-header {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 100%);
+  padding: 80px 0;
+  color: var(--white);
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.page-header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.page-header-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--white);
+}
+
+.page-header-content p {
+  font-size: 20px;
+  color: var(--cream);
+}
+
+/* Page Content */
+.page-content {
+  padding: 80px 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Content Wrapper - 2 Column Layout */
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 60px;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+
+.sidebar-widget {
+  background-color: var(--white);
+  border: 2px solid var(--light-gray);
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: var(--radius-lg);
+}
+
+.sidebar-widget h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+/* Sidebar Links */
+.sidebar-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-links li {
+  margin-bottom: 0;
+}
+
+.sidebar-links li a {
+  display: block;
+  padding: 12px 15px;
+  color: var(--black);
+  text-decoration: none;
+  border-left: 3px solid var(--light-gray);
+  /* CHANGED: hindari transition "all" (lebih ringan), karena hover dihapus */
+  transition:
+    color var(--transition-normal),
+    background-color var(--transition-normal),
+    border-left-color var(--transition-normal);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 15px;
+}
+
+/* CHANGED: HAPUS :hover karena sebelumnya mengubah posisi (padding-left),
+   sesuai aturan "Hover yang ubah transform/posisi → HAPUS TOTAL" */
+.sidebar-links li a.active {
+  border-left-color: var(--blue-primary);
+  background-color: var(--cream);
+  padding-left: 25px;
+  color: var(--blue-primary);
+  font-weight: 600;
+}
+
+/* Fact Box */
+.fact-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.fact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: var(--cream);
+  border-left: 3px solid var(--blue-primary);
+  border-radius: var(--radius-md);
+}
+
+.fact-item strong {
+  font-size: 15px;
+  color: var(--blue-primary);
+  font-weight: 600;
+}
+
+.fact-item span {
+  font-size: 16px;
+  color: var(--black);
+  font-weight: 500;
+}
+
+/* CTA Widget */
+.cta-widget .sidebar-widget {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.cta-box {
+  background-color: var(--blue-primary);
+  color: var(--white);
+  padding: 30px;
+  text-align: center;
+  border-radius: var(--radius-lg);
+}
+
+.cta-box h4 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  color: var(--gold-accent);
+}
+
+.cta-box p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  color: var(--cream);
+}
+
+.btn-block {
+  width: 100%;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header-content h1 {
+    font-size: 32px;
+  }
+
+  .page-header-content p {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+}

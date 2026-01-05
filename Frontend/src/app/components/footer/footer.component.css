@@ -1,0 +1,183 @@
+
+.footer {
+  background-color: var(--blue-dark);
+  color: var(--white);
+  padding: 60px 0 30px;
+  margin-top: 60px;
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 60px;
+  margin-bottom: 40px;
+}
+
+.footer-about h3,
+.footer-links h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--gold-accent);
+}
+
+.footer-subtitle {
+  font-size: 14px;
+  color: var(--blue-light);
+  margin-bottom: 15px !important;
+  font-weight: 500;
+}
+
+.footer-about p {
+  font-size: 15px;
+  color: #cbd5e1; /* slate-300 */
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.footer-contact-info {
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid var(--gold-accent);
+}
+
+.footer-contact-info p {
+  margin-bottom: 8px;
+}
+
+.footer-contact-info strong {
+  color: var(--gold-accent);
+}
+
+.working-hours {
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--blue-primary);
+  border-radius: 8px;
+}
+
+.working-hours h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-accent);
+  margin-bottom: 8px;
+}
+
+.working-hours p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.footer-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 12px;
+}
+
+.footer-links ul li a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-links ul li a:hover {
+  color: var(--gold-accent);
+  transform: translateX(5px);
+}
+
+.footer-links h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold-accent);
+  margin: 25px 0 15px;
+}
+
+.footer-map {
+  margin-top: 20px;
+}
+
+.map-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.map-wrapper iframe {
+  display: block;
+}
+
+/* Social Media */
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px 0;
+  border-top: 1px solid var(--blue-primary);
+  border-bottom: 1px solid var(--blue-primary);
+  margin-bottom: 30px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: var(--blue-primary);
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: var(--gold-accent);
+  transform: translateY(-5px);
+}
+
+.social-icon {
+  font-size: 24px;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  color: #94a3b8; /* slate-400 */
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-container {
+    padding: 0 20px;
+  }
+
+  .footer-social {
+    flex-wrap: wrap;
+  }
+}

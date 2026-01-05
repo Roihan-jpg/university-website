@@ -1,0 +1,836 @@
+/* ========== KURIKULUM STYLES WITH FULL ANIMATIONS ========== */
+
+/* Intro Section */
+.intro-section {
+  margin-bottom: 50px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.intro-text {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--gray);
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+  border-left: 4px solid var(--blue-primary);
+  border-radius: var(--radius-lg);
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-text::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(30, 58, 138, 0.05),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+/* KKNI Section */
+.kkni-section {
+  margin: 50px 0;
+  animation: fadeInUp 1s ease 0.2s backwards;
+}
+
+.kkni-card {
+  background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-dark) 100%);
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.kkni-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 70%
+  );
+  animation: rotate 20s linear infinite;
+}
+
+.kkni-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: var(--white);
+  color: var(--gold-accent);
+  padding: 10px 25px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  animation: pulse 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+.kkni-content {
+  position: relative;
+  z-index: 1;
+}
+
+.kkni-content h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 15px 0;
+}
+
+.kkni-content p {
+  font-size: 16px;
+  color: var(--white);
+  line-height: 1.8;
+  margin: 0;
+  opacity: 0.95;
+}
+
+/* CPL Section */
+.cpl-section {
+  margin: 60px 0;
+  animation: fadeInUp 1s ease 0.4s backwards;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin-bottom: 40px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--gold-accent);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--blue-primary);
+  animation: expandWidth 2s ease forwards;
+}
+
+.title-icon {
+  font-size: 36px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.cpl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.cpl-card {
+  background-color: var(--white);
+  border: 2px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  transition: all var(--transition-normal);
+  opacity: 0;
+  animation: zoomIn 0.8s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.cpl-card[data-index="0"] { animation-delay: 0.6s; }
+.cpl-card[data-index="1"] { animation-delay: 0.8s; }
+.cpl-card[data-index="2"] { animation-delay: 1s; }
+.cpl-card[data-index="3"] { animation-delay: 1.2s; }
+
+.cpl-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: linear-gradient(180deg, var(--blue-primary) 0%, var(--gold-accent) 100%);
+  transition: height 0.5s ease;
+}
+
+.cpl-card:hover {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-10px);
+}
+
+.cpl-card:hover::before {
+  height: 100%;
+}
+
+.cpl-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.cpl-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-light) 100%);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform var(--transition-normal);
+}
+
+.cpl-card:hover .cpl-number {
+  transform: scale(1.2) rotate(360deg);
+}
+
+.cpl-header h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin: 0;
+  transition: color var(--transition-normal);
+}
+
+.cpl-card:hover .cpl-header h3 {
+  color: var(--gold-accent);
+}
+
+.cpl-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cpl-list li {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--gray);
+  margin-bottom: 12px;
+  padding-left: 25px;
+  position: relative;
+}
+
+.cpl-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--gold-accent);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.cpl-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Kurikulum Section */
+.kurikulum-section {
+  margin: 60px 0;
+  animation: fadeInUp 1s ease 0.6s backwards;
+}
+
+.semester-block {
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: slideInLeft 0.8s ease forwards;
+}
+
+.semester-block:nth-child(1) { animation-delay: 0.8s; }
+.semester-block:nth-child(2) { animation-delay: 1s; }
+.semester-block:nth-child(3) { animation-delay: 1.2s; }
+.semester-block:nth-child(4) { animation-delay: 1.4s; }
+
+.semester-header {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+  padding: 20px 30px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.semester-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: slideAcross 3s ease-in-out infinite;
+}
+
+.semester-header h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.total-sks {
+  background-color: var(--gold-accent);
+  color: var(--blue-dark);
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: 16px;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.matakuliah-table-wrapper {
+  overflow-x: auto;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.matakuliah-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+}
+
+.matakuliah-table thead {
+  background-color: var(--cream);
+}
+
+.matakuliah-table thead tr th {
+  padding: 15px 20px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.matakuliah-table thead tr th:nth-child(1) {
+  width: 100px;
+}
+
+.matakuliah-table thead tr th:nth-child(3) {
+  width: 80px;
+  text-align: center;
+}
+
+.matakuliah-table thead tr th:nth-child(4) {
+  width: 120px;
+  text-align: center;
+}
+
+.matakuliah-table tbody tr {
+  border-bottom: 1px solid var(--light-gray);
+  transition: all var(--transition-normal);
+}
+
+.matakuliah-table tbody tr:hover {
+  background-color: var(--cream);
+  transform: scale(1.01);
+}
+
+.matakuliah-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.matakuliah-table tbody tr td {
+  padding: 15px 20px;
+  font-size: 15px;
+  color: var(--black);
+}
+
+.mk-kode {
+  font-weight: 600;
+  color: var(--blue-primary);
+  font-family: 'Courier New', monospace;
+}
+
+.mk-nama {
+  color: var(--black);
+}
+
+.mk-sks {
+  text-align: center;
+  font-weight: 700;
+  color: var(--gold-accent);
+  font-size: 16px;
+}
+
+.mk-jenis {
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-wajib {
+  background-color: var(--blue-primary);
+  color: var(--white);
+}
+
+.badge-pilihan {
+  background-color: var(--gold-accent);
+  color: var(--blue-dark);
+}
+
+.kurikulum-note {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: var(--cream);
+  border-left: 4px solid var(--gold-accent);
+  border-radius: var(--radius-md);
+}
+
+.kurikulum-note p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* MBKM Section */
+.mbkm-section {
+  margin: 60px 0;
+  padding: 50px;
+  background-color: var(--cream);
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 1s ease 0.8s backwards;
+}
+
+.mbkm-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 58, 138, 0.05),
+    transparent
+  );
+  animation: slideAcross 3s ease-in-out infinite;
+}
+
+.mbkm-intro {
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.mbkm-intro p {
+  font-size: 16px;
+  color: var(--gray);
+  line-height: 1.7;
+  text-align: center;
+  margin: 0;
+}
+
+.mbkm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.mbkm-card {
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--light-gray);
+  text-align: center;
+  transition: all var(--transition-normal);
+  opacity: 0;
+  animation: zoomIn 0.6s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.mbkm-card[data-index="0"] { animation-delay: 1s; }
+.mbkm-card[data-index="1"] { animation-delay: 1.1s; }
+.mbkm-card[data-index="2"] { animation-delay: 1.2s; }
+.mbkm-card[data-index="3"] { animation-delay: 1.3s; }
+.mbkm-card[data-index="4"] { animation-delay: 1.4s; }
+.mbkm-card[data-index="5"] { animation-delay: 1.5s; }
+
+.mbkm-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(180deg, var(--blue-primary) 0%, transparent 100%);
+  opacity: 0.1;
+  transition: height 0.5s ease;
+}
+
+.mbkm-card:hover {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-10px) rotate(2deg);
+}
+
+.mbkm-card:hover::before {
+  height: 100%;
+}
+
+.mbkm-icon {
+  font-size: 56px;
+  margin-bottom: 20px;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.mbkm-card:hover .mbkm-icon {
+  transform: scale(1.3) rotateY(360deg);
+}
+
+.mbkm-content h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin: 0 0 12px 0;
+  transition: color var(--transition-normal);
+}
+
+.mbkm-card:hover .mbkm-content h4 {
+  color: var(--gold-accent);
+}
+
+.mbkm-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray);
+  margin: 0;
+}
+
+/* Download Kurikulum Section */
+.download-kurikulum-section {
+  margin: 60px 0 0 0;
+  animation: fadeInUp 1s ease 1s backwards;
+}
+
+.download-kurikulum-box {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 100%);
+  padding: 50px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.download-kurikulum-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.15) 0%,
+    transparent 70%
+  );
+  animation: rotate 15s linear infinite;
+}
+
+.download-kurikulum-icon {
+  font-size: 80px;
+  color: var(--white);
+  flex-shrink: 0;
+  animation: bounce 2s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+}
+
+.download-kurikulum-content {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.download-kurikulum-content h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 10px 0;
+}
+
+.download-kurikulum-content p {
+  font-size: 16px;
+  color: var(--cream);
+  margin: 0 0 25px 0;
+  line-height: 1.6;
+}
+
+.download-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.download-buttons .btn {
+  padding: 12px 25px;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+}
+
+.download-buttons .btn-primary {
+  background-color: var(--gold-accent);
+  color: var(--blue-dark);
+  border-color: var(--gold-accent);
+}
+
+.download-buttons .btn-primary:hover {
+  background-color: var(--gold-dark);
+  border-color: var(--gold-dark);
+  transform: translateY(-3px);
+}
+
+.download-buttons .btn-outline {
+  background-color: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.download-buttons .btn-outline:hover {
+  background-color: var(--white);
+  color: var(--blue-primary);
+  transform: translateY(-3px);
+}
+
+/* ========== KEYFRAMES ANIMATIONS ========== */
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes slideAcross {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+  .kkni-card {
+    padding: 30px 20px;
+  }
+
+  .kkni-badge {
+    position: static;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .kkni-content h3 {
+    font-size: 22px;
+  }
+
+  .kkni-content p {
+    font-size: 15px;
+  }
+
+  .section-title {
+    font-size: 24px;
+    flex-direction: column;
+  }
+
+  .cpl-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .semester-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .semester-header h3 {
+    font-size: 20px;
+  }
+
+  .matakuliah-table thead tr th {
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+
+  .matakuliah-table tbody tr td {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  .mbkm-section {
+    padding: 30px 20px;
+  }
+
+  .mbkm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .download-kurikulum-box {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .download-kurikulum-icon {
+    font-size: 60px;
+  }
+
+  .download-kurikulum-content h3 {
+    font-size: 22px;
+  }
+
+  .download-buttons {
+    justify-content: center;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

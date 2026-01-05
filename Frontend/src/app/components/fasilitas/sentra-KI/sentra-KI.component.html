@@ -1,0 +1,205 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Sentra Kekayaan Intelektual</h1>
+      <p>Sentra HKI PSDKU Polinema Lumajang</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Sentra Kekayaan Intelektual (Sentra-KI) PSDKU Polinema Lumajang adalah unit layanan yang membantu sivitas akademika dalam melindungi hak kekayaan intelektual atas karya inovatif mereka. Kami memberikan konsultasi, pendampingan, dan fasilitasi pendaftaran HKI ke Direktorat Jenderal Kekayaan Intelektual (DJKI) Kemenkumham RI.
+      </p>
+    </section>
+
+    <!-- HKI Types - Badge Style -->
+    <section class="content-section hki-types-section">
+      <h2 class="section-title">
+        <span class="title-icon">🛡️</span>
+        Jenis Kekayaan Intelektual
+      </h2>
+      
+      <div class="hki-grid">
+        <div 
+          class="hki-badge" 
+          *ngFor="let hki of hkiTypes; let i = index"
+          [attr.data-index]="i"
+          [style.border-color]="hki.color">
+          <div class="badge-seal" [style.background-color]="hki.color">
+            <div class="badge-icon">{{ hki.icon }}</div>
+          </div>
+          <div class="badge-content">
+            <h3>{{ hki.nama }}</h3>
+            <p class="badge-desc">{{ hki.deskripsi }}</p>
+            <div class="badge-duration">
+              <span class="duration-icon">⏱️</span>
+              <span>{{ hki.durasi }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="content-section services-section">
+      <h2 class="section-title">
+        <span class="title-icon">💼</span>
+        Layanan Sentra-KI
+      </h2>
+      
+      <div class="services-grid">
+        <div class="service-card-ki" *ngFor="let service of services; let i = index" [attr.data-index]="i">
+          <div class="service-icon-ki">{{ service.icon }}</div>
+          <h3>{{ service.nama }}</h3>
+          <p>{{ service.deskripsi }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Process - Timeline -->
+    <section class="content-section process-section">
+      <h2 class="section-title">
+        <span class="title-icon">📋</span>
+        Proses Pendaftaran HKI
+      </h2>
+      
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let step of registrationSteps; let i = index" [attr.data-index]="i">
+          <div class="timeline-marker">
+            <div class="timeline-number">{{ step.step }}</div>
+          </div>
+          <div class="timeline-content">
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+            <span class="timeline-duration">
+              <span class="duration-icon">⏱️</span>
+              {{ step.duration }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requirements - Document Style -->
+    <section class="content-section requirements-section">
+      <h2 class="section-title">
+        <span class="title-icon">📄</span>
+        Persyaratan Pendaftaran
+      </h2>
+      
+      <div class="requirements-grid">
+        <div class="requirement-document" *ngFor="let req of requirements; let i = index" [attr.data-index]="i">
+          <div class="document-header">
+            <div class="document-icon">📋</div>
+            <h3>{{ req.kategori }}</h3>
+          </div>
+          <ul class="document-list">
+            <li *ngFor="let item of req.items">{{ item }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="content-section achievements-section">
+      <h2 class="section-title">
+        <span class="title-icon">🏆</span>
+        Pencapaian Sentra-KI
+      </h2>
+      
+      <div class="achievements-grid">
+        <div class="achievement-card" *ngFor="let achievement of achievements; let i = index" [attr.data-index]="i">
+          <div class="achievement-icon">{{ achievement.icon }}</div>
+          <div class="achievement-number">{{ achievement.number }}</div>
+          <div class="achievement-label">{{ achievement.label }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fees Information -->
+    <section class="content-section fees-section">
+      <h2 class="section-title">
+        <span class="title-icon">💰</span>
+        Estimasi Biaya Pendaftaran
+      </h2>
+      
+      <div class="fees-grid">
+        <div class="fee-card">
+          <div class="fee-type">Hak Cipta</div>
+          <div class="fee-amount">{{ fees.hakCipta }}</div>
+        </div>
+        <div class="fee-card">
+          <div class="fee-type">Merek</div>
+          <div class="fee-amount">{{ fees.merek }}</div>
+        </div>
+        <div class="fee-card">
+          <div class="fee-type">Paten</div>
+          <div class="fee-amount">{{ fees.paten }}</div>
+        </div>
+        <div class="fee-card">
+          <div class="fee-type">Desain Industri</div>
+          <div class="fee-amount">{{ fees.desainIndustri }}</div>
+        </div>
+      </div>
+      <p class="fees-note">* Biaya dapat berubah sesuai kebijakan DJKI Kemenkumham. Mahasiswa/Dosen dapat mengajukan keringanan biaya.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="content-section faq-section">
+      <h2 class="section-title">
+        <span class="title-icon">❓</span>
+        Pertanyaan Umum
+      </h2>
+      
+      <div class="faq-list">
+        <div 
+          class="faq-item" 
+          *ngFor="let faq of faqs; let i = index"
+          [class.active]="activeFaq === i"
+          (click)="toggleFaq(i)">
+          <div class="faq-question">
+            <h3>{{ faq.question }}</h3>
+            <span class="faq-toggle">{{ activeFaq === i ? '−' : '+' }}</span>
+          </div>
+          <div class="faq-answer" *ngIf="activeFaq === i">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="content-section contact-cta-section">
+      <div class="contact-cta-box">
+        <div class="cta-icon">📞</div>
+        <div class="cta-content">
+          <h3>Konsultasi HKI Gratis</h3>
+          <p>Punya karya yang ingin dilindungi? Konsultasikan dengan tim Sentra-KI kami untuk mendapatkan panduan lengkap pendaftaran HKI.</p>
+          <div class="contact-info-cta">
+            <div class="contact-item-cta">
+              <span class="contact-icon-cta">📍</span>
+              <span>Gedung D Lantai 2, PSDKU Polinema Lumajang</span>
+            </div>
+            <div class="contact-item-cta">
+              <span class="contact-icon-cta">📞</span>
+              <span>(0334) 888999 ext. 205</span>
+            </div>
+            <div class="contact-item-cta">
+              <span class="contact-icon-cta">📧</span>
+              <span>sentra-ki&#64;polinema.ac.id</span>
+            </div>
+          </div>
+          <a href="#" class="btn btn-primary">Hubungi Kami</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

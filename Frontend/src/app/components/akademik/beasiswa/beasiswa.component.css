@@ -1,0 +1,786 @@
+/* ========== BEASISWA STYLES WITH FULL ANIMATIONS ========== */
+
+/* Intro Section */
+.intro-section {
+  margin-bottom: 50px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.intro-text {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--gray);
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+  border-left: 4px solid var(--blue-primary);
+  border-radius: var(--radius-lg);
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-text::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(30, 58, 138, 0.05),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+/* Beasiswa Section */
+.beasiswa-section {
+  margin: 60px 0;
+  animation: fadeInUp 1s ease 0.2s backwards;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin-bottom: 40px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--gold-accent);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--blue-primary);
+  animation: expandWidth 2s ease forwards;
+}
+
+.title-icon {
+  font-size: 36px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.beasiswa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.beasiswa-card {
+  background-color: var(--white);
+  border: 2px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  transition: all var(--transition-normal);
+  opacity: 0;
+  animation: zoomIn 0.8s ease forwards;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.beasiswa-card[data-index="0"] { animation-delay: 0.4s; }
+.beasiswa-card[data-index="1"] { animation-delay: 0.6s; }
+.beasiswa-card[data-index="2"] { animation-delay: 0.8s; }
+.beasiswa-card[data-index="3"] { animation-delay: 1s; }
+.beasiswa-card[data-index="4"] { animation-delay: 1.2s; }
+.beasiswa-card[data-index="5"] { animation-delay: 1.4s; }
+
+.beasiswa-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: linear-gradient(180deg, var(--blue-primary) 0%, var(--gold-accent) 100%);
+  transition: height 0.5s ease;
+}
+
+.beasiswa-card:hover {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-10px);
+}
+
+.beasiswa-card:hover::before {
+  height: 100%;
+}
+
+/* Featured Beasiswa */
+.beasiswa-card.featured {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+  border-color: var(--gold-accent);
+  color: var(--white);
+}
+
+.beasiswa-card.featured::before {
+  background: linear-gradient(180deg, var(--gold-accent) 0%, var(--gold-light) 100%);
+}
+
+.beasiswa-card.featured::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.2) 0%,
+    transparent 70%
+  );
+  animation: rotate 20s linear infinite;
+}
+
+.beasiswa-card.featured h3,
+.beasiswa-card.featured .beasiswa-desc,
+.beasiswa-card.featured h4 {
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.beasiswa-card.featured .beasiswa-benefits ul li,
+.beasiswa-card.featured .beasiswa-requirements ul li {
+  color: var(--cream);
+}
+
+.beasiswa-card.featured .beasiswa-badge {
+  background-color: var(--gold-accent);
+  color: var(--blue-dark);
+}
+
+.beasiswa-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: var(--blue-primary);
+  color: var(--white);
+  padding: 6px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  animation: pulse 2s ease-in-out infinite;
+  z-index: 2;
+}
+
+.beasiswa-icon {
+  font-size: 64px;
+  margin: 0 0 20px 0;
+  display: block;
+  text-align: center;
+  transition: transform 0.5s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.beasiswa-card:hover .beasiswa-icon {
+  transform: scale(1.2) rotateY(360deg);
+}
+
+.beasiswa-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin: 0 0 15px 0;
+  text-align: center;
+  transition: color var(--transition-normal);
+  position: relative;
+  z-index: 1;
+}
+
+.beasiswa-card:hover h3:not(.featured h3) {
+  color: var(--gold-accent);
+}
+
+.beasiswa-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gray);
+  margin: 0 0 25px 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.beasiswa-benefits,
+.beasiswa-requirements {
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.beasiswa-benefits h4,
+.beasiswa-requirements h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.beasiswa-benefits ul,
+.beasiswa-requirements ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.beasiswa-benefits ul li,
+.beasiswa-requirements ul li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray);
+  margin-bottom: 8px;
+  padding-left: 25px;
+  position: relative;
+}
+
+.beasiswa-benefits ul li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--gold-accent);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.beasiswa-requirements ul li::before {
+  content: '•';
+  position: absolute;
+  left: 8px;
+  color: var(--blue-primary);
+  font-weight: 700;
+}
+
+.beasiswa-card .btn {
+  margin-top: auto;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Alur Section */
+.alur-section {
+  margin: 60px 0;
+  padding: 50px;
+  background-color: var(--cream);
+  border-radius: var(--radius-xl);
+  animation: fadeInUp 1s ease 0.4s backwards;
+}
+
+.alur-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.alur-item {
+  display: flex;
+  gap: 30px;
+  padding: 25px 0;
+  position: relative;
+  opacity: 0;
+  animation: slideInLeft 0.8s ease forwards;
+}
+
+.alur-item[data-index="0"] { animation-delay: 0.6s; }
+.alur-item[data-index="1"] { animation-delay: 0.8s; }
+.alur-item[data-index="2"] { animation-delay: 1s; }
+.alur-item[data-index="3"] { animation-delay: 1.2s; }
+.alur-item[data-index="4"] { animation-delay: 1.4s; }
+.alur-item[data-index="5"] { animation-delay: 1.6s; }
+
+.alur-number {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-light) 100%);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal);
+  position: relative;
+  z-index: 2;
+}
+
+.alur-item:hover .alur-number {
+  transform: scale(1.2) rotate(360deg);
+}
+
+.alur-connector {
+  position: absolute;
+  left: 30px;
+  top: 60px;
+  bottom: -25px;
+  width: 3px;
+  background: linear-gradient(180deg, var(--blue-primary) 0%, var(--gold-accent) 100%);
+  z-index: 1;
+}
+
+.alur-content {
+  flex: 1;
+  background-color: var(--white);
+  padding: 20px 25px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--light-gray);
+  transition: all var(--transition-normal);
+}
+
+.alur-item:hover .alur-content {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateX(10px);
+}
+
+.alur-content h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin: 0 0 10px 0;
+  transition: color var(--transition-normal);
+}
+
+.alur-item:hover .alur-content h4 {
+  color: var(--gold-accent);
+}
+
+.alur-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gray);
+  margin: 0;
+}
+
+/* Dokumen Section */
+.dokumen-section {
+  margin: 60px 0;
+  animation: fadeInUp 1s ease 0.6s backwards;
+}
+
+.dokumen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.dokumen-item {
+  background-color: var(--white);
+  padding: 25px;
+  border: 2px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all var(--transition-normal);
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.dokumen-item[data-index="0"] { animation-delay: 0.8s; }
+.dokumen-item[data-index="1"] { animation-delay: 0.9s; }
+.dokumen-item[data-index="2"] { animation-delay: 1s; }
+.dokumen-item[data-index="3"] { animation-delay: 1.1s; }
+.dokumen-item[data-index="4"] { animation-delay: 1.2s; }
+.dokumen-item[data-index="5"] { animation-delay: 1.3s; }
+.dokumen-item[data-index="6"] { animation-delay: 1.4s; }
+.dokumen-item[data-index="7"] { animation-delay: 1.5s; }
+
+.dokumen-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 58, 138, 0.05),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.dokumen-item:hover {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-5px);
+}
+
+.dokumen-item:hover::before {
+  left: 100%;
+}
+
+.dokumen-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+  transition: transform 0.5s ease;
+}
+
+.dokumen-item:hover .dokumen-icon {
+  transform: scale(1.3) rotate(15deg);
+}
+
+.dokumen-nama {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+/* Kontak Section */
+.kontak-section {
+  margin: 60px 0;
+  animation: fadeInUp 1s ease 0.8s backwards;
+}
+
+.kontak-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.kontak-card {
+  background-color: var(--white);
+  padding: 35px;
+  border: 2px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: all var(--transition-normal);
+  opacity: 0;
+  animation: zoomIn 0.6s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.kontak-card:nth-child(1) { animation-delay: 1s; }
+.kontak-card:nth-child(2) { animation-delay: 1.2s; }
+.kontak-card:nth-child(3) { animation-delay: 1.4s; }
+
+.kontak-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(180deg, var(--blue-primary) 0%, transparent 100%);
+  opacity: 0.05;
+  transition: height 0.5s ease;
+}
+
+.kontak-card:hover {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-10px);
+}
+
+.kontak-card:hover::before {
+  height: 100%;
+}
+
+.kontak-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.kontak-card:hover .kontak-icon {
+  transform: scale(1.2) rotateY(360deg);
+}
+
+.kontak-card h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin: 0 0 15px 0;
+  transition: color var(--transition-normal);
+}
+
+.kontak-card:hover h4 {
+  color: var(--gold-accent);
+}
+
+.kontak-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gray);
+  margin: 0 0 8px 0;
+}
+
+.kontak-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* CTA Beasiswa Section */
+.cta-beasiswa-section {
+  margin: 60px 0 0 0;
+  animation: fadeInUp 1s ease 1s backwards;
+}
+
+.cta-beasiswa-box {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 100%);
+  padding: 60px 50px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-beasiswa-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.2) 0%,
+    transparent 70%
+  );
+  animation: rotate 15s linear infinite;
+}
+
+.cta-beasiswa-content {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-beasiswa-content h3 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 15px 0;
+}
+
+.cta-beasiswa-content p {
+  font-size: 18px;
+  color: var(--cream);
+  margin: 0 0 30px 0;
+  line-height: 1.6;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-buttons .btn {
+  padding: 14px 30px;
+  font-weight: 700;
+}
+
+.cta-buttons .btn-primary {
+  background-color: var(--gold-accent);
+  color: var(--blue-dark);
+  border-color: var(--gold-accent);
+}
+
+.cta-buttons .btn-primary:hover {
+  background-color: var(--gold-dark);
+  border-color: var(--gold-dark);
+  transform: translateY(-3px);
+}
+
+.cta-buttons .btn-outline {
+  background-color: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.cta-buttons .btn-outline:hover {
+  background-color: var(--white);
+  color: var(--blue-primary);
+  transform: translateY(-3px);
+}
+
+/* ========== KEYFRAMES ANIMATIONS ========== */
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 24px;
+    flex-direction: column;
+  }
+
+  .beasiswa-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alur-section {
+    padding: 30px 20px;
+  }
+
+  .alur-item {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .alur-connector {
+    display: none;
+  }
+
+  .dokumen-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kontak-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-beasiswa-box {
+    padding: 40px 25px;
+  }
+
+  .cta-beasiswa-content h3 {
+    font-size: 24px;
+  }
+
+  .cta-beasiswa-content p {
+    font-size: 16px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+  }
+
+  .cta-buttons .btn {
+    width: 100%;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

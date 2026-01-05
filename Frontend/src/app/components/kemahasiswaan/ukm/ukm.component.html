@@ -1,0 +1,223 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Unit Kegiatan Mahasiswa (UKM)</h1>
+      <p>Wadah Pengembangan Minat, Bakat, dan Kreativitas</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- INTRO SECTION -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Unit Kegiatan Mahasiswa (UKM) adalah organisasi kemahasiswaan tingkat kampus yang menampung berbagai minat, bakat, dan hobi mahasiswa. Melalui UKM, mahasiswa dapat mengembangkan keterampilan non-akademik, membangun karakter, dan meraih prestasi di tingkat regional hingga nasional.
+      </p>
+    </section>
+
+    <!-- UKM CATEGORIES -->
+    <section class="categories-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">🎯</span>
+        Kategori Unit Kegiatan Mahasiswa
+      </h2>
+      
+      <div class="categories-grid">
+        <div class="category-card" *ngFor="let category of categories; let i = index" [attr.data-index]="i">
+          <div class="category-icon-wrapper">
+            <div class="category-icon">{{ category.icon }}</div>
+          </div>
+          <h3>{{ category.nama }}</h3>
+          <p>{{ category.deskripsi }}</p>
+          <div class="category-count">{{ category.jumlah }} UKM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UKM OLAHRAGA -->
+    <section class="ukm-section ukm-sports">
+      <h2 class="section-title-center">
+        <span class="title-icon">⚽</span>
+        UKM Olahraga
+      </h2>
+      
+      <div class="ukm-grid">
+        <div class="ukm-card" *ngFor="let ukm of ukmOlahraga; let i = index" [attr.data-index]="i">
+          <div class="ukm-badge" [style.background-color]="ukm.badgeColor">{{ ukm.kategori }}</div>
+          <div class="ukm-icon-circle" [style.background]="ukm.gradient">
+            <span class="ukm-icon">{{ ukm.icon }}</span>
+          </div>
+          <div class="ukm-content">
+            <h3>{{ ukm.nama }}</h3>
+            <p class="ukm-desc">{{ ukm.deskripsi }}</p>
+            
+            <div class="ukm-info-grid">
+              <div class="ukm-info-item">
+                <span class="info-label">👤 Pembina:</span>
+                <span class="info-value">{{ ukm.pembina }}</span>
+              </div>
+              <div class="ukm-info-item">
+                <span class="info-label">👥 Anggota:</span>
+                <span class="info-value">{{ ukm.anggota }}</span>
+              </div>
+            </div>
+
+            <div class="ukm-achievements">
+              <strong>🏆 Prestasi:</strong>
+              <ul>
+                <li *ngFor="let prestasi of ukm.prestasi">{{ prestasi }}</li>
+              </ul>
+            </div>
+
+            <div class="ukm-schedule">
+              <strong>📅 Jadwal Latihan:</strong>
+              <p>{{ ukm.jadwal }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UKM SENI & BUDAYA -->
+    <section class="ukm-section ukm-arts">
+      <h2 class="section-title-center">
+        <span class="title-icon">🎨</span>
+        UKM Seni & Budaya
+      </h2>
+      
+      <div class="ukm-grid">
+        <div class="ukm-card" *ngFor="let ukm of ukmSeni; let i = index" [attr.data-index]="i">
+          <div class="ukm-badge" [style.background-color]="ukm.badgeColor">{{ ukm.kategori }}</div>
+          <div class="ukm-icon-circle" [style.background]="ukm.gradient">
+            <span class="ukm-icon">{{ ukm.icon }}</span>
+          </div>
+          <div class="ukm-content">
+            <h3>{{ ukm.nama }}</h3>
+            <p class="ukm-desc">{{ ukm.deskripsi }}</p>
+            
+            <div class="ukm-info-grid">
+              <div class="ukm-info-item">
+                <span class="info-label">👤 Pembina:</span>
+                <span class="info-value">{{ ukm.pembina }}</span>
+              </div>
+              <div class="ukm-info-item">
+                <span class="info-label">👥 Anggota:</span>
+                <span class="info-value">{{ ukm.anggota }}</span>
+              </div>
+            </div>
+
+            <div class="ukm-achievements">
+              <strong>🏆 Prestasi:</strong>
+              <ul>
+                <li *ngFor="let prestasi of ukm.prestasi">{{ prestasi }}</li>
+              </ul>
+            </div>
+
+            <div class="ukm-schedule">
+              <strong>📅 Jadwal Latihan:</strong>
+              <p>{{ ukm.jadwal }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UKM PENALARAN & KEILMUAN -->
+    <section class="ukm-section ukm-academic">
+      <h2 class="section-title-center">
+        <span class="title-icon">🧠</span>
+        UKM Penalaran & Keilmuan
+      </h2>
+      
+      <div class="ukm-grid">
+        <div class="ukm-card" *ngFor="let ukm of ukmPenalaran; let i = index" [attr.data-index]="i">
+          <div class="ukm-badge" [style.background-color]="ukm.badgeColor">{{ ukm.kategori }}</div>
+          <div class="ukm-icon-circle" [style.background]="ukm.gradient">
+            <span class="ukm-icon">{{ ukm.icon }}</span>
+          </div>
+          <div class="ukm-content">
+            <h3>{{ ukm.nama }}</h3>
+            <p class="ukm-desc">{{ ukm.deskripsi }}</p>
+            
+            <div class="ukm-info-grid">
+              <div class="ukm-info-item">
+                <span class="info-label">👤 Pembina:</span>
+                <span class="info-value">{{ ukm.pembina }}</span>
+              </div>
+              <div class="ukm-info-item">
+                <span class="info-label">👥 Anggota:</span>
+                <span class="info-value">{{ ukm.anggota }}</span>
+              </div>
+            </div>
+
+            <div class="ukm-achievements">
+              <strong>🏆 Prestasi:</strong>
+              <ul>
+                <li *ngFor="let prestasi of ukm.prestasi">{{ prestasi }}</li>
+              </ul>
+            </div>
+
+            <div class="ukm-schedule">
+              <strong>📅 Jadwal Kegiatan:</strong>
+              <p>{{ ukm.jadwal }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits-ukm-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">⭐</span>
+        Manfaat Bergabung UKM
+      </h2>
+      
+      <div class="benefits-ukm-grid">
+        <div class="benefit-ukm-card" *ngFor="let benefit of benefits; let i = index" [attr.data-index]="i">
+          <div class="benefit-number">{{ i + 1 }}</div>
+          <div class="benefit-ukm-icon">{{ benefit.icon }}</div>
+          <h3>{{ benefit.title }}</h3>
+          <p>{{ benefit.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION PROCESS -->
+    <section class="registration-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">📝</span>
+        Cara Mendaftar UKM
+      </h2>
+      
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let step of registrationSteps; let i = index" [attr.data-index]="i">
+          <div class="timeline-marker">{{ i + 1 }}</div>
+          <div class="timeline-content">
+            <div class="timeline-icon">{{ step.icon }}</div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-ukm-section">
+      <div class="cta-ukm-card">
+        <div class="cta-ukm-icon">🎯</div>
+        <h2>Temukan Passion-mu di UKM!</h2>
+        <p>Bergabunglah dengan UKM pilihanmu dan kembangkan bakat serta prestasi bersama teman-teman seperjuangan</p>
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-primary">Daftar Sekarang</a>
+          <a href="#" class="btn btn-secondary">Info Lengkap</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

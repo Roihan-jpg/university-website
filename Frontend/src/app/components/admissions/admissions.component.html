@@ -1,0 +1,353 @@
+<!-- ============================================
+     ADMISSION PAGE - PMB & PENDAFTARAN
+     ============================================ -->
+
+<!-- HERO SECTION -->
+<section class="admission-hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="pmb-badge">DIBUKA!</span>
+      <h1>Penerimaan Mahasiswa Baru 2025</h1>
+      <p>Wujudkan Masa Depanmu Bersama Politeknik Negeri Lumajang</p>
+      <div class="hero-buttons">
+        <button (click)="scrollToForm()" class="btn btn-gold btn-large">
+          Daftar Sekarang
+        </button>
+        <button (click)="scrollToInfo()" class="btn btn-outline-white btn-large">
+          Info Lengkap
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="page-content">
+  <div class="container">
+
+    <!-- GELOMBANG PENDAFTARAN -->
+    <section class="content-section" id="infoSection">
+      <div class="section-header">
+        <h2>Gelombang Pendaftaran 2025</h2>
+        <p>Pilih gelombang yang sesuai dan dapatkan keuntungan spesial</p>
+      </div>
+      
+      <div class="gelombang-grid">
+        <div class="gelombang-card" 
+             *ngFor="let gel of gelombangList"
+             [class.active]="gel.status === 'active'">
+          <div class="gelombang-badge" *ngIf="gel.status === 'active'">DIBUKA</div>
+          <h3>{{ gel.nama }}</h3>
+          <p class="gelombang-date">{{ gel.periode }}</p>
+          <ul class="gelombang-benefits">
+            <li *ngFor="let benefit of gel.benefits">
+              <span class="benefit-icon">✓</span> {{ benefit }}
+            </li>
+          </ul>
+          <button *ngIf="gel.status === 'active'" 
+                  (click)="scrollToForm()" 
+                  class="btn btn-primary">
+            Daftar {{ gel.nama }}
+          </button>
+          <button *ngIf="gel.status !== 'active'" 
+                  class="btn btn-outline" 
+                  disabled>
+            Segera Dibuka
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JALUR PENDAFTARAN -->
+    <section class="content-section section-alt">
+      <div class="section-header">
+        <h2>Jalur Pendaftaran</h2>
+        <p>Pilih jalur pendaftaran yang sesuai dengan kondisi Anda</p>
+      </div>
+      
+      <div class="jalur-grid">
+        <div class="jalur-card" *ngFor="let jalur of jalurList">
+          <div class="jalur-icon">{{ jalur.icon }}</div>
+          <h3>{{ jalur.nama }}</h3>
+          <p>{{ jalur.deskripsi }}</p>
+          <button (click)="scrollToForm()" class="btn btn-primary">
+            Daftar {{ jalur.nama.split(' ')[1] }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUR PENDAFTARAN -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>Alur Pendaftaran</h2>
+        <p>Ikuti langkah-langkah berikut untuk mendaftar</p>
+      </div>
+      
+      <div class="alur-container">
+        <div class="alur-step" *ngFor="let step of alurList; let i = index">
+          <div class="step-number">{{ i + 1 }}</div>
+          <div class="step-content">
+            <p>{{ step }}</p>
+          </div>
+          <div class="step-connector" *ngIf="i < alurList.length - 1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM STUDI -->
+    <section class="content-section section-alt">
+      <div class="section-header">
+        <h2>Program Studi</h2>
+        <p>Pilih program studi sesuai minat dan bakatmu</p>
+      </div>
+      
+      <div class="prodi-pmb-grid">
+        <div class="prodi-pmb-card" *ngFor="let prodi of prodiList">
+          <div class="prodi-icon">{{ prodi.icon }}</div>
+          <h3>{{ prodi.nama }}</h3>
+          <p class="akreditasi">Akreditasi {{ prodi.akreditasi }}</p>
+          <span class="kuota">Kuota: {{ prodi.kuota }} mahasiswa</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIAYA KULIAH -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>Biaya Kuliah</h2>
+        <p>Informasi biaya pendidikan yang transparan</p>
+      </div>
+      
+      <div class="biaya-grid">
+        <div class="biaya-card" *ngFor="let biaya of biayaList">
+          <h3>{{ biaya.nama }}</h3>
+          <p class="biaya-nominal">{{ biaya.nominal }}</p>
+          <small>{{ biaya.keterangan }}</small>
+        </div>
+      </div>
+      
+      <p class="biaya-note">
+        <span class="note-icon">💡</span>
+        Tersedia program beasiswa dan cicilan untuk mahasiswa berprestasi dan kurang mampu
+      </p>
+    </section>
+
+    <!-- PERSYARATAN -->
+    <section class="content-section section-alt">
+      <div class="section-header">
+        <h2>Persyaratan Pendaftaran</h2>
+        <p>Siapkan dokumen berikut sebelum mendaftar</p>
+      </div>
+      
+      <div class="persyaratan-container">
+        <ul class="persyaratan-list">
+          <li *ngFor="let syarat of persyaratanList">
+            <span class="check-icon">📄</span>
+            {{ syarat }}
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FORMULIR PENDAFTARAN -->
+    <section class="content-section" id="formSection">
+      <div class="section-header">
+        <h2>Formulir Pendaftaran</h2>
+        <p>Lengkapi data diri Anda untuk mendaftar</p>
+      </div>
+
+      <!-- Success Message -->
+      <div class="alert alert-success" *ngIf="submitSuccess">
+        <span class="alert-icon">✓</span>
+        <div class="alert-content">
+          <strong>Berhasil!</strong>
+          <p>Pendaftaran Anda telah diterima. Kami akan menghubungi Anda segera melalui email/WhatsApp.</p>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div class="alert alert-error" *ngIf="submitError">
+        <span class="alert-icon">✗</span>
+        <div class="alert-content">
+          <strong>Error!</strong>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-container">
+        <form [formGroup]="pmbForm" (ngSubmit)="onSubmit()">
+          
+          <!-- Row 1: Nama & NIK -->
+          <div class="form-row">
+            <div class="form-group" [class.has-error]="isFieldInvalid('nama')">
+              <label for="nama">Nama Lengkap <span class="required">*</span></label>
+              <input type="text" 
+                     id="nama" 
+                     formControlName="nama" 
+                     placeholder="Masukkan nama lengkap">
+              <span class="error-message" *ngIf="isFieldInvalid('nama')">
+                {{ getFieldError('nama') }}
+              </span>
+            </div>
+            <div class="form-group" [class.has-error]="isFieldInvalid('nik')">
+              <label for="nik">NIK <span class="required">*</span></label>
+              <input type="text" 
+                     id="nik" 
+                     formControlName="nik" 
+                     placeholder="16 digit NIK"
+                     maxlength="16">
+              <span class="error-message" *ngIf="isFieldInvalid('nik')">
+                {{ getFieldError('nik') }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 2: Email & Telp -->
+          <div class="form-row">
+            <div class="form-group" [class.has-error]="isFieldInvalid('email')">
+              <label for="email">Email <span class="required">*</span></label>
+              <input type="email" 
+                     id="email" 
+                     formControlName="email" 
+                     placeholder="contoh@email.com">
+              <span class="error-message" *ngIf="isFieldInvalid('email')">
+                {{ getFieldError('email') }}
+              </span>
+            </div>
+            <div class="form-group" [class.has-error]="isFieldInvalid('telp')">
+              <label for="telp">No. HP/WhatsApp <span class="required">*</span></label>
+              <input type="tel" 
+                     id="telp" 
+                     formControlName="telp" 
+                     placeholder="08xxxxxxxxxx"
+                     maxlength="13">
+              <span class="error-message" *ngIf="isFieldInvalid('telp')">
+                {{ getFieldError('telp') }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 3: Sekolah & Tahun Lulus -->
+          <div class="form-row">
+            <div class="form-group" [class.has-error]="isFieldInvalid('sekolah')">
+              <label for="sekolah">Asal Sekolah <span class="required">*</span></label>
+              <input type="text" 
+                     id="sekolah" 
+                     formControlName="sekolah" 
+                     placeholder="Nama SMA/SMK/MA">
+              <span class="error-message" *ngIf="isFieldInvalid('sekolah')">
+                {{ getFieldError('sekolah') }}
+              </span>
+            </div>
+            <div class="form-group" [class.has-error]="isFieldInvalid('tahunLulus')">
+              <label for="tahunLulus">Tahun Lulus <span class="required">*</span></label>
+              <select id="tahunLulus" formControlName="tahunLulus">
+                <option value="">Pilih tahun</option>
+                <option *ngFor="let tahun of tahunLulusOptions" [value]="tahun">
+                  {{ tahun }}
+                </option>
+              </select>
+              <span class="error-message" *ngIf="isFieldInvalid('tahunLulus')">
+                {{ getFieldError('tahunLulus') }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 4: Prodi 1 & Prodi 2 -->
+          <div class="form-row">
+            <div class="form-group" [class.has-error]="isFieldInvalid('prodi1')">
+              <label for="prodi1">Program Studi Pilihan 1 <span class="required">*</span></label>
+              <select id="prodi1" formControlName="prodi1">
+                <option value="">Pilih program studi</option>
+                <option *ngFor="let prodi of prodiOptions" [value]="prodi">
+                  {{ prodi }}
+                </option>
+              </select>
+              <span class="error-message" *ngIf="isFieldInvalid('prodi1')">
+                {{ getFieldError('prodi1') }}
+              </span>
+            </div>
+            <div class="form-group">
+              <label for="prodi2">Program Studi Pilihan 2</label>
+              <select id="prodi2" formControlName="prodi2">
+                <option value="">- Opsional -</option>
+                <option *ngFor="let prodi of prodiOptions" [value]="prodi">
+                  {{ prodi }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 5: Jalur & Gelombang -->
+          <div class="form-row">
+            <div class="form-group" [class.has-error]="isFieldInvalid('jalur')">
+              <label for="jalur">Jalur Pendaftaran <span class="required">*</span></label>
+              <select id="jalur" formControlName="jalur">
+                <option value="">Pilih jalur</option>
+                <option *ngFor="let j of jalurOptions" [value]="j">
+                  {{ j }}
+                </option>
+              </select>
+              <span class="error-message" *ngIf="isFieldInvalid('jalur')">
+                {{ getFieldError('jalur') }}
+              </span>
+            </div>
+            <div class="form-group" [class.has-error]="isFieldInvalid('gelombang')">
+              <label for="gelombang">Gelombang Pendaftaran <span class="required">*</span></label>
+              <select id="gelombang" formControlName="gelombang">
+                <option value="">Pilih gelombang</option>
+                <option *ngFor="let g of gelombangOptions" [value]="g">
+                  {{ g }}
+                </option>
+              </select>
+              <span class="error-message" *ngIf="isFieldInvalid('gelombang')">
+                {{ getFieldError('gelombang') }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 6: Alamat -->
+          <div class="form-group full-width" [class.has-error]="isFieldInvalid('alamat')">
+            <label for="alamat">Alamat Lengkap <span class="required">*</span></label>
+            <textarea id="alamat" 
+                      formControlName="alamat" 
+                      rows="3"
+                      placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten"></textarea>
+            <span class="error-message" *ngIf="isFieldInvalid('alamat')">
+              {{ getFieldError('alamat') }}
+            </span>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-submit">
+            <button type="submit" 
+                    class="btn btn-primary btn-large" 
+                    [disabled]="isSubmitting">
+              <span *ngIf="!isSubmitting">📝 Kirim Pendaftaran</span>
+              <span *ngIf="isSubmitting" class="btn-loading">
+                <span class="spinner"></span> Mengirim...
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="content-section">
+      <div class="contact-box">
+        <div class="contact-icon">📞</div>
+        <h3>Butuh Bantuan?</h3>
+        <p class="contact-subtitle">Hubungi Panitia PMB Politeknik Negeri Lumajang</p>
+        <div class="contact-details">
+          <p><span>📱</span> WhatsApp: <a href="https://wa.me/628123456789">0812-3456-7890</a></p>
+          <p><span>📧</span> Email: <a href="mailto:pmb@polinela.ac.id">pmb&#64;polinela.ac.id</a></p>
+          <p><span>🕐</span> Senin - Sabtu: 08.00 - 16.00 WIB</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

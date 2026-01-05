@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # Angular Development Server
+  frontend:
+    image: node:20-alpine
+    container_name: university_frontend_dev
+    working_dir: /app
+    ports:
+      - "4200:4200"
+    volumes:
+      # Mounts the current directory to /app in the container
+      # This enables live-reloading
+      - .:/app
+      # Use an anonymous volume for node_modules to prevent overwriting
+      - /app/node_modules
+    environment:
+      # Increases memory for Node, useful for large Angular projects
+      - NODE_OPTIONS=--max_old_space_size=4096
+      # Example of passing API URL, can be used by the app if configured
+      - API_URL=http://localhost:8080/api
+    # Command to install dependencies and run the dev server
+    # --host 0.0.0.0 is crucial for accessing the server from outside the container
+    command: >
+      sh -c "npm install && ng serve --host 0.0.0.0"

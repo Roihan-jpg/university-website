@@ -1,0 +1,240 @@
+<!-- Program Detail View -->
+<div *ngIf="program && !loading" class="detail-view">
+  <!-- Hero Section -->
+  <div class="detail-hero">
+    <img
+      *ngIf="program.image"
+      [src]="program.image"
+      [alt]="program.name"
+      class="detail-hero-bg"
+    />
+    <div class="detail-hero-overlay"></div>
+
+    <div class="detail-hero-content">
+      <a routerLink="/programs" class="btn-back">
+        <lucide-icon
+          [img]="ArrowRight"
+          [size]="20"
+          class="icon-back"
+        ></lucide-icon>
+        Kembali ke Daftar Program
+      </a>
+
+      <div class="detail-hero-badge">{{ program.field }}</div>
+
+      <h1 class="detail-hero-title">
+        PRODI {{ program.jenjang }} {{ program.name | uppercase }}
+      </h1>
+
+      <div class="detail-hero-tags">
+        <span *ngIf="program.kodeProdi" class="hero-tag">
+          Kode: {{ program.kodeProdi }}
+        </span>
+        <span *ngIf="program.akreditasi" class="hero-tag hero-tag-akred">
+          Akreditasi {{ program.akreditasi }}
+        </span>
+        <span class="hero-tag">
+          <lucide-icon [img]="Users" [size]="16"></lucide-icon>
+          {{ program.students }} Mahasiswa
+        </span>
+        <span class="hero-tag">
+          <lucide-icon [img]="Star" [size]="16"></lucide-icon>
+          {{ program.rating }}/5.0
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="detail-content">
+    <!-- Program Description -->
+    <div class="detail-section">
+      <h2 class="detail-section-title">{{ program.name }}</h2>
+      <p class="detail-section-text">
+        {{ program.fullDescription || program.description }}
+      </p>
+
+      <!-- Quick Info Grid -->
+      <div class="quick-info-grid">
+        <div class="quick-info-item quick-info-blue">
+          <div class="quick-info-label">Durasi Studi</div>
+          <div class="quick-info-value">{{ program.duration }}</div>
+        </div>
+        <div class="quick-info-item quick-info-purple">
+          <div class="quick-info-label">Total SKS</div>
+          <div class="quick-info-value">{{ program.credits }} SKS</div>
+        </div>
+        <div class="quick-info-item quick-info-green">
+          <div class="quick-info-label">Biaya Kuliah</div>
+          <div class="quick-info-value">{{ program.tuition }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visi Misi -->
+    <div class="detail-section" *ngIf="program.visi || program.misi">
+      <div class="visi-misi-grid">
+        <div *ngIf="program.visi" class="visi-box">
+          <div class="vm-header">
+            <lucide-icon
+              [img]="Award"
+              [size]="28"
+              class="vm-icon"
+            ></lucide-icon>
+            <h3>Visi</h3>
+          </div>
+          <p>{{ program.visi }}</p>
+        </div>
+
+        <div *ngIf="program.misi && program.misi.length > 0" class="misi-box">
+          <div class="vm-header">
+            <lucide-icon
+              [img]="CheckCircle"
+              [size]="28"
+              class="vm-icon"
+            ></lucide-icon>
+            <h3>Misi</h3>
+          </div>
+          <ul class="misi-list">
+            <li *ngFor="let misi of program.misi">
+              <lucide-icon
+                [img]="ArrowRight"
+                [size]="20"
+                class="misi-arrow"
+              ></lucide-icon>
+              <span>{{ misi }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prospek Karir -->
+    <div *ngIf="program.careerProspects && program.careerProspects.length > 0">
+      <h1 class="section-main-title">PROSPEK KARIR</h1>
+      <div class="career-grid">
+        <div *ngFor="let career of program.careerProspects" class="career-card">
+          <div class="career-image">
+            <img [src]="career.image" [alt]="career.title" />
+          </div>
+          <div class="career-content">
+            <h4>{{ career.title }}</h4>
+            <p>{{ career.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kerja Sama Mitra -->
+    <div
+      class="detail-section"
+      *ngIf="program.partners && program.partners.length > 0"
+    >
+      <h1 class="section-main-title">KERJA SAMA MITRA INDUSTRI</h1>
+      <div class="table-wrapper">
+        <table class="partners-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Program Studi</th>
+              <th>Industri/Instansi</th>
+              <th>Jenis Kerja Sama</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let partner of program.partners; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ program.name }}</td>
+              <td>{{ partner.name }} - {{ partner.industry }}</td>
+              <td>{{ partner.jobTypes }}</td>
+              <td>{{ partner.description }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Kegiatan Prodi -->
+    <div *ngIf="program.activities && program.activities.length > 0">
+      <h1 class="section-main-title">KEGIATAN PRODI</h1>
+      <div class="activities-grid">
+        <div *ngFor="let activity of program.activities" class="activity-card">
+          <div class="activity-image">
+            <img [src]="activity.image" [alt]="activity.title" />
+          </div>
+          <div class="activity-title">
+            <h4>{{ activity.title }}</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Berita & Event -->
+    <div *ngIf="program.news && program.news.length > 0">
+      <h1 class="section-main-title">BERITA & EVENT</h1>
+      <div class="news-grid">
+        <div *ngFor="let item of program.news" class="news-card">
+          <div class="news-image">
+            <img [src]="item.image" [alt]="item.title" />
+          </div>
+          <div class="news-content">
+            <h4>{{ item.title }}</h4>
+            <p class="news-date">{{ item.date }}</p>
+            <p class="news-description">{{ item.shortDescription }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keunggulan -->
+    <div
+      class="highlights-section"
+      *ngIf="program.highlights && program.highlights.length > 0"
+    >
+      <h3 class="highlights-title">Keunggulan Program</h3>
+      <div class="highlights-grid">
+        <div
+          *ngFor="let highlight of program.highlights"
+          class="highlight-item"
+        >
+          <lucide-icon
+            [img]="Star"
+            [size]="32"
+            class="highlight-icon"
+          ></lucide-icon>
+          <h4>{{ highlight }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="cta-buttons">
+      <button (click)="downloadBrochure()" class="btn-cta btn-cta-blue">
+        <lucide-icon [img]="Download" [size]="20"></lucide-icon>
+        Download Brosur
+      </button>
+
+      <button (click)="contactAdvisor()" class="btn-cta btn-cta-purple">
+        <lucide-icon [img]="Users" [size]="20"></lucide-icon>
+        Hubungi Konselor
+      </button>
+
+      <button (click)="startApplication()" class="btn-cta btn-cta-green">
+        <lucide-icon [img]="CheckCircle" [size]="20"></lucide-icon>
+        Daftar Sekarang
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div *ngIf="loading" class="loading-container">
+  <p>Memuat detail program...</p>
+</div>
+
+<!-- Error State -->
+<div *ngIf="!program && !loading" class="error-container">
+  <p>Program tidak ditemukan.</p>
+  <a routerLink="/programs" class="btn-back">Kembali ke Daftar Program</a>
+</div>

@@ -1,0 +1,514 @@
+/* Content Section Styling with Animation */
+.content-section {
+  margin-bottom: 50px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.content-section:nth-child(1) { animation-delay: 0.2s; }
+.content-section:nth-child(2) { animation-delay: 0.4s; }
+.content-section:nth-child(3) { animation-delay: 0.6s; }
+.content-section:nth-child(4) { animation-delay: 0.8s; }
+
+.content-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--gold-accent);
+  position: relative;
+  display: inline-block;
+  animation: slideInLeft 0.8s ease;
+}
+
+.content-section h2::before {
+  content: '📜';
+  margin-right: 12px;
+  font-size: 28px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.content-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-primary) 0%, var(--gold-accent) 100%);
+  animation: expandWidth 1.5s ease forwards;
+  animation-delay: 0.5s;
+}
+
+.content-section p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--black);
+  margin-bottom: 20px;
+  padding: 20px;
+
+  /* CHANGED: terapkan style hover (non-posisi) ke default karena <p> tidak clickable */
+  background-color: var(--cream);              /* dulu :hover */
+  border-left: 4px solid var(--gold-accent);   /* dulu :hover border-left-color */
+  box-shadow: var(--shadow-sm);                /* dulu :hover */
+
+  border-radius: var(--radius-md);
+
+  /* CHANGED: hapus transition karena hover dihapus */
+  /* transition: all var(--transition-normal); */
+
+  position: relative;
+  overflow: hidden;
+}
+
+.content-section p::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 58, 138, 0.05),
+    transparent
+  );
+
+  /* CHANGED: hapus transition karena hover pseudo-element dihapus */
+  /* transition: left 0.8s ease; */
+}
+
+/* CHANGED: HAPUS total hover pada <p> (non-clickable).
+   - transform/translate dihapus total (aturan: posisi tetap default)
+   - perubahan warna/bg/border/shadow sudah dipindah ke default di atas
+*/
+/*
+.content-section p:hover { ... }
+.content-section p:hover::before { ... }
+*/
+
+/* Timeline Styling - ENHANCED dengan spacing fix */
+.timeline {
+  position: relative;
+  padding: 40px 0 40px 140px; /* Tambah padding kiri untuk ruang year */
+  margin: 40px 0;
+  animation: fadeIn 1s ease 0.6s backwards;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 140px; /* Sesuaikan dengan padding timeline */
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    var(--blue-primary) 0%,
+    var(--blue-light) 50%,
+    var(--gold-accent) 100%
+  );
+  animation: growHeight 2s ease forwards;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+  position: relative;
+  opacity: 0;
+  animation: slideInRight 0.8s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.8s; }
+.timeline-item:nth-child(2) { animation-delay: 1s; }
+.timeline-item:nth-child(3) { animation-delay: 1.2s; }
+.timeline-item:nth-child(4) { animation-delay: 1.4s; }
+.timeline-item:nth-child(5) { animation-delay: 1.6s; }
+
+.timeline-year {
+  width: 80px; /* Kurangi width agar lebih proporsional */
+  font-size: 24px;
+  font-weight: 700;
+
+  /* CHANGED: terapkan warna hover ke default (non-clickable). */
+  color: var(--gold-accent); /* dulu hover */
+
+  text-align: right;
+  flex-shrink: 0;
+
+  /* CHANGED: hapus transition karena hover dihapus */
+  /* transition: all var(--transition-normal); */
+
+  animation: pulse 2s ease-in-out infinite;
+  margin-right: 20px; /* Tambah margin kanan untuk jarak dari garis */
+}
+
+/* CHANGED: HAPUS .timeline-item:hover .timeline-year (non-clickable).
+   - transform: scale(...) dihapus total (aturan: posisi tetap default)
+*/
+/*
+.timeline-item:hover .timeline-year { ... }
+*/
+
+.timeline-year::after {
+  content: '';
+  position: absolute;
+  left: -43px; /* Posisi dot di garis tengah (dari ujung kanan timeline) */
+  top: 8px;
+  width: 15px;
+  height: 15px;
+
+  /* CHANGED: terapkan bagian hover yang non-posisi ke default */
+  background-color: var(--blue-primary); /* dulu hover */
+
+  border: 3px solid var(--white);
+
+  /* CHANGED: pakai shadow hover sebagai default (tanpa ubah left/top/size) */
+  box-shadow: 0 0 0 3px var(--gold-accent), 0 0 20px var(--gold-accent); /* dulu hover */
+
+  border-radius: 50%;
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  /* CHANGED: hapus transition karena hover dihapus */
+  /* transition: all var(--transition-normal); */
+}
+
+/* CHANGED: HAPUS .timeline-item:hover .timeline-year::after (non-clickable).
+   - perubahan left/top/width/height (posisi/size) dihapus total
+*/
+/*
+.timeline-item:hover .timeline-year::after { ... }
+*/
+
+.timeline-content {
+  flex: 1;
+  background-color: var(--white);
+  padding: 25px;
+
+  /* CHANGED: terapkan style hover (non-posisi) ke default karena tidak clickable */
+  border: 2px solid var(--blue-primary);        /* dulu hover border-color */
+  border-left: 4px solid var(--gold-accent);    /* dulu hover border-left-color */
+  box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15); /* dulu hover */
+
+  border-radius: var(--radius-md);
+
+  /* CHANGED: hapus transition karena hover dihapus */
+  /* transition: all var(--transition-normal); */
+
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-content::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(245, 158, 11, 0.1) 50%,
+    transparent 100%
+  );
+
+  /* CHANGED: hapus transition karena hover ::before dihapus */
+  /* transition: top 0.6s ease; */
+}
+
+.timeline-content::after {
+  content: '✨';
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 24px;
+
+  /* CHANGED: hover dihapus, jadi tetap default (tidak dipaksa muncul) */
+  opacity: 0;
+  transform: scale(0) rotate(-180deg);
+
+  /* CHANGED: hapus transition karena hover dihapus */
+  /* transition: all 0.5s ease; */
+}
+
+/* CHANGED: HAPUS hover pada .timeline-content dan pseudo-elementnya (non-clickable).
+   - transform translateX/translateY dihapus total (aturan: posisi tetap default)
+*/
+/*
+.timeline-content:hover { ... }
+.timeline-content:hover::before { ... }
+.timeline-content:hover::after { ... }
+*/
+
+.timeline-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+
+  /* CHANGED: terapkan perubahan warna hover ke default (non-clickable) */
+  color: var(--gold-accent); /* dulu hover */
+
+  margin: 0 0 10px 0;
+
+  /* CHANGED: hapus transition karena hover dihapus */
+  /* transition: all var(--transition-normal); */
+
+  position: relative;
+  padding-left: 25px;
+}
+
+.timeline-content h3::before {
+  content: '▶';
+  position: absolute;
+  left: 0;
+  color: var(--gold-accent);
+
+  /* CHANGED: hapus transition karena hover dihapus */
+  /* transition: all var(--transition-normal); */
+
+  /* CHANGED: terapkan bagian hover yang non-posisi (blink) ke default */
+  animation: blink 1s ease infinite; /* dulu hanya saat hover */
+}
+
+/* CHANGED: HAPUS .timeline-content:hover h3 dan h3::before (non-clickable).
+   - transform translateX dihapus total (aturan: posisi tetap default)
+*/
+/*
+.timeline-content:hover h3 { ... }
+.timeline-content:hover h3::before { ... }
+*/
+
+.timeline-content p {
+  font-size: 16px;
+
+  /* CHANGED: terapkan warna hover ke default (non-clickable) */
+  color: var(--black); /* dulu hover */
+
+  margin: 0;
+  line-height: 1.6;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* CHANGED: HAPUS .timeline-content:hover p (non-clickable) */
+/*
+.timeline-content:hover p { ... }
+*/
+
+/* Decorative Elements */
+.content-section:nth-child(1) h2::before { content: '🏛️'; }
+.content-section:nth-child(2) h2::before { content: '🚀'; }
+.content-section:nth-child(3) h2::before { content: '🏆'; }
+.content-section:nth-child(4) h2::before { content: '🎯'; }
+
+/* Quote Style for Special Paragraphs */
+.content-section p:first-of-type {
+  font-size: 18px;
+  font-weight: 500;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+  border-left: 5px solid var(--gold-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.content-section p:first-of-type::after {
+  content: '"';
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  font-size: 60px;
+  color: var(--light-gray);
+  font-family: Georgia, serif;
+  line-height: 0;
+  opacity: 0.3;
+}
+
+/* ========== KEYFRAMES ANIMATIONS ========== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes growHeight {
+  from {
+    height: 0;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Responsive Timeline */
+@media (max-width: 768px) {
+  .timeline {
+    padding-left: 50px; /* Kurangi padding untuk mobile */
+  }
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline-item {
+    flex-direction: column;
+    gap: 15px;
+    padding-left: 0;
+  }
+
+  .timeline-year {
+    width: auto;
+    text-align: left;
+    font-size: 20px;
+    margin-right: 0;
+  }
+
+  .timeline-year::after {
+    left: -35px;
+    top: 2px;
+  }
+
+  /* CHANGED: HAPUS hover dot pada mobile juga (non-clickable) */
+  /*
+  .timeline-item:hover .timeline-year::after {
+    left: -37.5px;
+    top: -0.5px;
+  }
+  */
+
+  .content-section h2 {
+    font-size: 26px;
+  }
+
+  .content-section p {
+    font-size: 16px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-section h2 {
+    font-size: 22px;
+  }
+
+  .timeline-content h3 {
+    font-size: 18px;
+  }
+
+  .timeline-content p {
+    font-size: 15px;
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Add reading progress indicator */
+.content-section:target {
+  animation: highlight 2s ease;
+}
+
+@keyframes highlight {
+  0%, 100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(30, 58, 138, 0.05);
+  }
+}

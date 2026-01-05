@@ -1,0 +1,110 @@
+<!-- Programs List View -->
+<div>
+  <!-- Hero Section -->
+  <div class="hero-programs">
+    <div class="hero-overlay"></div>
+    <div class="hero-content-wrapper">
+      <div class="hero-content">
+        <h1 class="hero-title">PRODI</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Programs Grid Section -->
+  <div class="programs-section">
+    <div class="programs-grid">
+      <div *ngFor="let program of filteredPrograms" class="program-card">
+        <!-- Program Image -->
+        <div class="program-image">
+          <img
+            *ngIf="program.image"
+            [src]="program.image"
+            [alt]="program.name"
+          />
+
+          <!-- Badges Container -->
+          <div class="badges-container">
+            <span class="badge badge-field">{{ program.field }}</span>
+            <span *ngIf="program.kodeProdi" class="badge badge-code">{{
+              program.kodeProdi
+            }}</span>
+            <span
+              *ngIf="program.jenjang"
+              [class]="'badge badge-jenjang badge-' + program.jenjang"
+            >
+              {{ program.jenjang }}
+            </span>
+            <span
+              *ngIf="program.akreditasi"
+              [class]="
+                'badge badge-akreditasi badge-akred-' + program.akreditasi
+              "
+            >
+              Akreditasi {{ program.akreditasi }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Program Content -->
+        <div class="program-content">
+          <h3 class="program-title">{{ program.name }}</h3>
+          <p class="program-degree">{{ program.degree }}</p>
+          <p *ngIf="program.jurusan" class="program-jurusan">
+            {{ program.jurusan }}
+          </p>
+          <p class="program-description">{{ program.description }}</p>
+
+          <!-- Stats Grid -->
+          <div class="program-stats-grid">
+            <div class="stat-item">
+              <lucide-icon
+                [img]="Clock"
+                [size]="16"
+                class="stat-icon"
+              ></lucide-icon>
+              <p class="stat-text">{{ program.duration }}</p>
+            </div>
+            <div class="stat-item">
+              <lucide-icon
+                [img]="Users"
+                [size]="16"
+                class="stat-icon"
+              ></lucide-icon>
+              <p class="stat-text">{{ program.students }} Mahasiswa</p>
+            </div>
+            <div class="stat-item">
+              <lucide-icon
+                [img]="Star"
+                [size]="16"
+                class="stat-icon"
+              ></lucide-icon>
+              <p class="stat-text">{{ program.rating }}/5.0</p>
+            </div>
+          </div>
+
+          <!-- Employment Rate -->
+          <div class="employment-section">
+            <div class="employment-header">
+              <span class="employment-label">Tingkat Keterserapan Kerja</span>
+              <span class="employment-value"
+                >{{ program.employmentRate }}%</span
+              >
+            </div>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                [style.width.%]="program.employmentRate"
+              ></div>
+            </div>
+          </div>
+
+          <!-- CTA Button -->
+          <a [routerLink]="['/programs', program.id]" class="btn-detail">
+            <span>Lihat Detail</span>
+            <lucide-icon [img]="ArrowRight" [size]="14"></lucide-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

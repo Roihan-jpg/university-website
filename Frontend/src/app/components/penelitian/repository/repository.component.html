@@ -1,0 +1,156 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Repository</h1>
+      <p>Arsip Digital Karya Ilmiah PSDKU Polinema Lumajang</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Repository PSDKU Polinema Lumajang adalah arsip digital yang menyimpan dan menyebarluaskan karya ilmiah civitas akademika berupa skripsi, tesis, laporan penelitian, dan publikasi lainnya secara open access untuk mendukung pembelajaran dan penelitian.
+      </p>
+    </section>
+
+    <!-- Collection Grid -->
+    <section class="content-section collection-section">
+      <h2 class="section-title">
+        <span class="title-icon">📂</span>
+        Koleksi Repository
+      </h2>
+      
+      <div class="collection-grid">
+        <div class="collection-card" *ngFor="let collection of collections; let i = index" [attr.data-index]="i">
+          <div class="collection-icon">{{ collection.icon }}</div>
+          <h3>{{ collection.nama }}</h3>
+          <p>{{ collection.deskripsi }}</p>
+          <div class="collection-footer">
+            <span class="collection-count">{{ collection.count }} dokumen</span>
+            <span class="collection-badge">{{ collection.kategori }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="content-section stats-section">
+      <h2 class="section-title">
+        <span class="title-icon">📊</span>
+        Statistik Repository
+      </h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats; let i = index" [attr.data-index]="i">
+          <div class="stat-icon">{{ stat.icon }}</div>
+          <div class="stat-number">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Documents -->
+    <section class="content-section recent-section">
+      <h2 class="section-title">
+        <span class="title-icon">🆕</span>
+        Dokumen Terbaru
+      </h2>
+      
+      <!-- Filter Category -->
+      <div class="filter-container">
+        <div class="filter-buttons">
+          <button 
+            *ngFor="let category of categories"
+            class="filter-btn" 
+            [class.active]="activeCategory === category"
+            (click)="setCategory(category)">
+            {{ category }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Document List -->
+      <div class="document-list">
+        <div class="document-item" *ngFor="let doc of getFilteredDocuments(); let i = index" [attr.data-index]="i">
+          <div class="document-icon">📄</div>
+          <div class="document-content">
+            <h4>{{ doc.judul }}</h4>
+            <div class="document-meta">
+              <span class="meta-item">
+                <span class="meta-icon">👤</span>
+                {{ doc.penulis }}
+              </span>
+              <span class="meta-item">
+                <span class="meta-icon">📅</span>
+                {{ doc.tahun }}
+              </span>
+              <span class="meta-item">
+                <span class="meta-icon">📂</span>
+                {{ doc.kategori }}
+              </span>
+              <span class="meta-item downloads">
+                <span class="meta-icon">📥</span>
+                {{ formatDownloads(doc.downloads) }} downloads
+              </span>
+            </div>
+          </div>
+          <div class="document-actions">
+            <a href="#" class="btn-icon" title="Lihat Detail">
+              <span>👁️</span>
+            </a>
+            <a href="#" class="btn-icon" title="Download">
+              <span>⬇️</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="getFilteredDocuments().length === 0">
+        <div class="empty-icon">🔍</div>
+        <p>Tidak ada dokumen dalam kategori ini</p>
+      </div>
+    </section>
+
+    <!-- Search & Browse CTA -->
+    <section class="content-section cta-section">
+      <div class="cta-box">
+        <div class="cta-icon">🔍</div>
+        <div class="cta-content">
+          <h3>Cari & Jelajahi Repository</h3>
+          <p>Akses ribuan karya ilmiah dalam repository digital kami. Gunakan fitur pencarian untuk menemukan dokumen yang Anda butuhkan dengan mudah dan cepat.</p>
+          <a href="#" class="btn btn-primary">
+            <span>Buka Repository</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload Info -->
+    <section class="content-section upload-section">
+      <div class="upload-box">
+        <h3>📤 Upload Karya Ilmiah Anda</h3>
+        <p>Bagi dosen dan mahasiswa yang ingin meng-upload karya ilmiah ke repository, silakan hubungi:</p>
+        <div class="upload-contact">
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <span>repository&#64;polinema.ac.id</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>(0341) 404424 ext. 350</span>
+          </div>
+        </div>
+        <p class="upload-note"><strong>Catatan:</strong> Upload memerlukan verifikasi dan approval dari admin repository.</p>
+      </div>
+    </section>
+
+  </div>
+</main>

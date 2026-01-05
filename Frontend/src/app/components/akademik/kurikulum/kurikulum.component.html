@@ -1,0 +1,239 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Kurikulum</h1>
+      <p>Kurikulum Berbasis KKNI dan MBKM</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Kurikulum program studi dirancang berdasarkan Kerangka Kualifikasi Nasional Indonesia (KKNI) dan mengadopsi kebijakan Merdeka Belajar - Kampus Merdeka (MBKM) untuk menghasilkan lulusan yang kompeten dan siap kerja.
+      </p>
+    </section>
+
+    <!-- KKNI Level Info -->
+    <section class="kkni-section">
+      <div class="kkni-card">
+        <div class="kkni-badge">KKNI</div>
+        <div class="kkni-content">
+          <h3>Level 6 - Sarjana Terapan (D4)</h3>
+          <p>Lulusan mampu mengaplikasikan, mengkaji, dan membuat desain dalam bidang keahliannya serta mampu mengambil keputusan strategis berdasarkan analisis informasi dan data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CPL Section -->
+    <section class="content-section cpl-section">
+      <h2 class="section-title">
+        <span class="title-icon">🎯</span>
+        Capaian Pembelajaran Lulusan (CPL)
+      </h2>
+      
+      <div class="cpl-grid">
+        <div class="cpl-card" *ngFor="let cpl of cplList; let i = index" [attr.data-index]="i">
+          <div class="cpl-header">
+            <div class="cpl-number">{{ i + 1 }}</div>
+            <h3>{{ cpl.kategori }}</h3>
+          </div>
+          <ul class="cpl-list">
+            <li *ngFor="let item of cpl.items">{{ item }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Struktur Kurikulum -->
+    <section class="content-section kurikulum-section">
+      <h2 class="section-title">
+        <span class="title-icon">📚</span>
+        Struktur Kurikulum
+      </h2>
+
+      <!-- Semester 1 -->
+      <div class="semester-block">
+        <div class="semester-header">
+          <h3>Semester 1</h3>
+          <span class="total-sks">Total: {{ getTotalSKS(semester1) }} SKS</span>
+        </div>
+        <div class="matakuliah-table-wrapper">
+          <table class="matakuliah-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Jenis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let mk of semester1; let i = index" [attr.data-index]="i">
+                <td class="mk-kode">{{ mk.kode }}</td>
+                <td class="mk-nama">{{ mk.nama }}</td>
+                <td class="mk-sks">{{ mk.sks }}</td>
+                <td class="mk-jenis">
+                  <span class="badge" [class.badge-wajib]="mk.jenis === 'Wajib'" 
+                        [class.badge-pilihan]="mk.jenis === 'Pilihan'">
+                    {{ mk.jenis }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Semester 2 -->
+      <div class="semester-block">
+        <div class="semester-header">
+          <h3>Semester 2</h3>
+          <span class="total-sks">Total: {{ getTotalSKS(semester2) }} SKS</span>
+        </div>
+        <div class="matakuliah-table-wrapper">
+          <table class="matakuliah-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Jenis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let mk of semester2; let i = index" [attr.data-index]="i">
+                <td class="mk-kode">{{ mk.kode }}</td>
+                <td class="mk-nama">{{ mk.nama }}</td>
+                <td class="mk-sks">{{ mk.sks }}</td>
+                <td class="mk-jenis">
+                  <span class="badge" [class.badge-wajib]="mk.jenis === 'Wajib'" 
+                        [class.badge-pilihan]="mk.jenis === 'Pilihan'">
+                    {{ mk.jenis }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Semester 3 -->
+      <div class="semester-block">
+        <div class="semester-header">
+          <h3>Semester 3</h3>
+          <span class="total-sks">Total: {{ getTotalSKS(semester3) }} SKS</span>
+        </div>
+        <div class="matakuliah-table-wrapper">
+          <table class="matakuliah-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Jenis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let mk of semester3; let i = index" [attr.data-index]="i">
+                <td class="mk-kode">{{ mk.kode }}</td>
+                <td class="mk-nama">{{ mk.nama }}</td>
+                <td class="mk-sks">{{ mk.sks }}</td>
+                <td class="mk-jenis">
+                  <span class="badge" [class.badge-wajib]="mk.jenis === 'Wajib'" 
+                        [class.badge-pilihan]="mk.jenis === 'Pilihan'">
+                    {{ mk.jenis }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Semester 4 -->
+      <div class="semester-block">
+        <div class="semester-header">
+          <h3>Semester 4</h3>
+          <span class="total-sks">Total: {{ getTotalSKS(semester4) }} SKS</span>
+        </div>
+        <div class="matakuliah-table-wrapper">
+          <table class="matakuliah-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Jenis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let mk of semester4; let i = index" [attr.data-index]="i">
+                <td class="mk-kode">{{ mk.kode }}</td>
+                <td class="mk-nama">{{ mk.nama }}</td>
+                <td class="mk-sks">{{ mk.sks }}</td>
+                <td class="mk-jenis">
+                  <span class="badge" [class.badge-wajib]="mk.jenis === 'Wajib'" 
+                        [class.badge-pilihan]="mk.jenis === 'Pilihan'">
+                    {{ mk.jenis }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kurikulum-note">
+        <p><strong>Catatan:</strong> Semester 5-8 mencakup mata kuliah pilihan, magang/praktik industri, proyek akhir, dan program MBKM.</p>
+      </div>
+    </section>
+
+    <!-- MBKM Section -->
+    <section class="content-section mbkm-section">
+      <h2 class="section-title">
+        <span class="title-icon">🚀</span>
+        Program Merdeka Belajar - Kampus Merdeka (MBKM)
+      </h2>
+      
+      <div class="mbkm-intro">
+        <p>Mahasiswa dapat mengambil pembelajaran di luar program studi hingga 40 SKS atau setara 2 semester melalui berbagai program MBKM:</p>
+      </div>
+
+      <div class="mbkm-grid">
+        <div class="mbkm-card" *ngFor="let program of mbkmPrograms; let i = index" [attr.data-index]="i">
+          <div class="mbkm-icon">{{ program.icon }}</div>
+          <div class="mbkm-content">
+            <h4>{{ program.title }}</h4>
+            <p>{{ program.description }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="content-section download-kurikulum-section">
+      <div class="download-kurikulum-box">
+        <div class="download-kurikulum-icon">📄</div>
+        <div class="download-kurikulum-content">
+          <h3>Download Dokumen Kurikulum Lengkap</h3>
+          <p>Unduh file PDF kurikulum lengkap dengan RPS (Rencana Pembelajaran Semester) setiap mata kuliah</p>
+          <div class="download-buttons">
+            <a href="#" class="btn btn-primary">
+              <span>Download Kurikulum PDF</span>
+            </a>
+            <a href="#" class="btn btn-outline">
+              <span>Download RPS</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

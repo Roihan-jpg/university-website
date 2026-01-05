@@ -1,0 +1,164 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Kalender Akademik</h1>
+      <p>Jadwal Kegiatan Akademik Tahun 2024/2025</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Kalender akademik merupakan pedoman jadwal kegiatan akademik selama satu tahun ajaran. Mahasiswa dan dosen diharapkan mengikuti jadwal yang telah ditetapkan untuk kelancaran proses pembelajaran.
+      </p>
+    </section>
+
+    <!-- Tahun Akademik Info -->
+    <section class="academic-year-section">
+      <div class="academic-year-card">
+        <div class="academic-year-icon">📅</div>
+        <div class="academic-year-content">
+          <h3>Tahun Akademik 2024/2025</h3>
+          <p>Periode: Juli 2024 - Juni 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Semester Ganjil -->
+    <section class="content-section calendar-section">
+      <h2 class="section-title">
+        <span class="title-icon">📚</span>
+        Semester Ganjil 2024/2025
+      </h2>
+      
+      <div class="calendar-table-wrapper">
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kegiatan</th>
+              <th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of kalenderGanjil; let i = index" [attr.data-index]="i">
+              <td class="table-number">{{ i + 1 }}</td>
+              <td class="table-kegiatan">{{ item.kegiatan }}</td>
+              <td class="table-tanggal">{{ item.tanggal }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Semester Genap -->
+    <section class="content-section calendar-section">
+      <h2 class="section-title">
+        <span class="title-icon">📖</span>
+        Semester Genap 2024/2025
+      </h2>
+      
+      <div class="calendar-table-wrapper">
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kegiatan</th>
+              <th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of kalenderGenap; let i = index" [attr.data-index]="i">
+              <td class="table-number">{{ i + 1 }}</td>
+              <td class="table-kegiatan">{{ item.kegiatan }}</td>
+              <td class="table-tanggal">{{ item.tanggal }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hari Libur -->
+    <section class="content-section holiday-section">
+      <h2 class="section-title">
+        <span class="title-icon">🎉</span>
+        Hari Libur Nasional & Cuti Bersama
+      </h2>
+      
+      <div class="holiday-grid">
+        <div class="holiday-card" *ngFor="let libur of hariLibur; let i = index" [attr.data-index]="i">
+          <div class="holiday-icon">🗓️</div>
+          <div class="holiday-content">
+            <h4>{{ libur.nama }}</h4>
+            <p class="holiday-date">{{ libur.tanggal }}</p>
+            <span class="holiday-badge">{{ libur.jenis }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="content-section download-section">
+      <div class="download-box">
+        <div class="download-icon">📥</div>
+        <div class="download-content">
+          <h3>Download Kalender Akademik</h3>
+          <p>Unduh file PDF kalender akademik lengkap untuk referensi Anda</p>
+          <a href="#" class="btn btn-primary">
+            <span>Download PDF</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catatan Penting -->
+    <section class="content-section notes-section">
+      <h2 class="section-title">
+        <span class="title-icon">⚠️</span>
+        Catatan Penting
+      </h2>
+      
+      <div class="notes-list">
+        <div class="note-item">
+          <div class="note-marker"></div>
+          <div class="note-content">
+            <h4>Pengisian KRS</h4>
+            <p>Mahasiswa wajib mengisi KRS sesuai jadwal yang telah ditentukan. Keterlambatan pengisian KRS akan dikenakan sanksi administrasi.</p>
+          </div>
+        </div>
+        
+        <div class="note-item">
+          <div class="note-marker"></div>
+          <div class="note-content">
+            <h4>Kehadiran Perkuliahan</h4>
+            <p>Minimal kehadiran 75% dari total perkuliahan untuk dapat mengikuti ujian akhir semester.</p>
+          </div>
+        </div>
+        
+        <div class="note-item">
+          <div class="note-marker"></div>
+          <div class="note-content">
+            <h4>Perubahan Jadwal</h4>
+            <p>Apabila terdapat perubahan jadwal akan diinformasikan melalui website resmi dan grup kelas masing-masing.</p>
+          </div>
+        </div>
+        
+        <div class="note-item">
+          <div class="note-marker"></div>
+          <div class="note-content">
+            <h4>Ujian Susulan</h4>
+            <p>Ujian susulan hanya diberikan dengan alasan yang dapat dipertanggungjawabkan dan disertai bukti pendukung yang sah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

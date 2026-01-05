@@ -1,0 +1,236 @@
+<!-- home.component.html -->
+<!-- Design migrated from ITB-REDESAIN with Blue color scheme -->
+
+<div>
+  <!-- HERO SECTION -->
+  <section class="hero" 
+           role="region" 
+           aria-label="Banner utama"
+           style="background-image: url('https://plus.unsplash.com/premium_photo-1682974403877-28721c5ea2b6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h2 class="hero-title">
+          Politeknik Negeri Malang
+        </h2>
+        <p class="hero-subtitle">
+          PSDKU Kabupaten Lumajang - Menjadi Lembaga Pendidikan Tinggi Vokasi yang Unggul dalam Persaingan Global
+        </p>
+        <div class="hero-buttons">
+          <a routerLink="/admissions" class="btn btn-hero btn-primary">Daftar Sekarang</a>
+          <a routerLink="/programs" class="btn btn-hero">Lihat Program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO CARDS -->
+  <section class="info-cards">
+    <div class="info-cards-container">
+      <a href="https://elearning.polinema.ac.id" target="_blank" class="info-card">
+        <div class="info-card-icon">📚</div>
+        <h3>E-Learning</h3>
+        <p>Sistem pembelajaran online terintegrasi untuk kemudahan belajar</p>
+      </a>
+      
+      <a href="https://portal.polinema.ac.id/" target="_blank" class="info-card">
+        <div class="info-card-icon">🎓</div>
+        <h3>SIAKAD</h3>
+        <p>Sistem informasi akademik mahasiswa yang mudah diakses</p>
+      </a>
+      
+      <a routerLink="../fasilitas/perpustakaan" class="info-card">
+        <div class="info-card-icon">📖</div>
+        <h3>E-Library</h3>
+        <p>Perpustakaan digital dengan koleksi lengkap dan terkini</p>
+      </a>
+      
+      <a routerLink="../penelitian/repository" class="info-card">
+        <div class="info-card-icon">📄</div>
+        <h3>Repository</h3>
+        <p>Koleksi karya ilmiah dan penelitian berkualitas</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- KONTEN UTAMA -->
+  <main id="konten-utama">
+    
+    <!-- PROGRAM STUDI -->
+    <section class="section" id="program-studi">
+      <div class="section-container">
+        <div class="section-header">
+          <h2>Program Studi</h2>
+          <p>Pilih program studi yang sesuai dengan minat dan bakat Anda untuk masa depan yang cemerlang</p>
+        </div>
+        
+        <!-- Loading State -->
+        <div *ngIf="isLoadingPrograms" class="loading-container">
+          <div class="loading-spinner"></div>
+          <p>Memuat program studi...</p>
+        </div>
+        
+        <!-- Error State -->
+        <div *ngIf="programsError && !isLoadingPrograms" class="error-container">
+          <p class="error-message">{{ programsError }}</p>
+          <p class="error-note">Menampilkan data default</p>
+        </div>
+        
+        <!-- Programs Grid -->
+        <div class="program-grid" *ngIf="!isLoadingPrograms">
+          <article class="program-card" 
+                   *ngFor="let program of programs | slice:0:3; trackBy: trackByProgramId">
+            <div class="program-image">
+              <img *ngIf="program.image" 
+                   [src]="program.image" 
+                   [alt]="program.name" 
+                   class="w-full h-full object-cover"
+                   loading="lazy">
+              <span *ngIf="!program.image" class="program-icon">{{ getProgramIcon(program) }}</span>
+              
+              <!-- Badge Akreditasi -->
+              <span *ngIf="program.akreditasi" class="program-badge">
+                Akreditasi {{ program.akreditasi }}
+              </span>
+            </div>
+            <div class="program-content">
+              <h3>{{ program.name }}</h3>
+              <p class="program-degree">{{ getDegreeLabel(program) }}</p>
+              <p class="program-description">{{ truncateText(program.description, 100) }}</p>
+              
+              <!-- Program Stats -->
+              <div class="program-stats" *ngIf="program.students || program.rating">
+                <span *ngIf="program.students" class="stat-item-small">
+                  👥 {{ program.students }} Mahasiswa
+                </span>
+                <span *ngIf="program.rating" class="stat-item-small">
+                  ⭐ {{ program.rating }}
+                </span>
+              </div>
+              
+              <!-- Button selalu di bawah -->
+              <a [routerLink]="['/programs', program.id]" class="btn btn-sm">Selengkapnya</a>
+            </div>
+          </article>
+        </div>
+        
+        <!-- View All Button -->
+        <div class="text-center mt-12" *ngIf="!isLoadingPrograms">
+          <a routerLink="/programs" class="btn btn-primary">Lihat Semua Program</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BERITA TERKINI -->
+    <section class="section section-alt" id="berita">
+      <div class="section-container">
+        <div class="section-header">
+          <h2>Berita Terkini</h2>
+          <p>Informasi dan update terbaru dari POLINEMA PSDKU Lumajang</p>
+        </div>
+        
+        <!-- Loading State -->
+        <div *ngIf="isLoadingNews" class="loading-container">
+          <div class="loading-spinner"></div>
+          <p>Memuat berita...</p>
+        </div>
+        
+        <!-- News Grid -->
+        <div class="news-grid" *ngIf="!isLoadingNews">
+          <article class="news-card" 
+                   *ngFor="let item of news; trackBy: trackByNewsId">
+            <div class="news-image">
+              <img *ngIf="item.image" 
+                   [src]="item.image" 
+                   [alt]="item.title"
+                   class="w-full h-full object-cover"
+                   loading="lazy">
+              <div class="news-date">{{ formatDate(item.date) }}</div>
+            </div>
+            <div class="news-content">
+              <span class="news-category">{{ item.category }}</span>
+              <h3>{{ truncateText(item.title, 60) }}</h3>
+              <p>{{ truncateText(item.shortDescription || '', 100) }}</p>
+              
+              <!-- News Meta - Dihapus karena tidak ada di model NewsEvent -->
+              
+              <a [routerLink]="['/news-events']" [queryParams]="{id: item.id}">Baca Selengkapnya →</a>
+            </div>
+          </article>
+        </div>
+        
+        <!-- No News Message -->
+        <div *ngIf="!isLoadingNews && news.length === 0" class="empty-state">
+          <p>Belum ada berita terbaru</p>
+        </div>
+        
+        <div class="text-center mt-12" *ngIf="!isLoadingNews && news.length > 0">
+          <a routerLink="/news-events" class="btn btn-primary">Lihat Semua Berita</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTIK KAMPUS -->
+    <section class="section stats">
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-item" *ngFor="let stat of stats">
+            <div class="stat-icon">{{ stat.icon }}</div>
+            <div class="stat-number">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEUNGGULAN / WHY CHOOSE US -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="section-header section-header-light">
+          <h2>Mengapa Memilih Kami?</h2>
+          <p>Bergabunglah dengan ribuan mahasiswa yang memilih untuk berinvestasi pada masa depan mereka</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card" *ngFor="let feature of features">
+            <div class="feature-icon">{{ feature.icon }}</div>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI MAHASISWA -->
+    <section class="section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2>Kata Mereka</h2>
+          <p>Testimoni dari mahasiswa dan alumni POLINEMA PSDKU Lumajang</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card" *ngFor="let testimonial of testimonials">
+            <p class="testimonial-text">"{{ truncateText(testimonial.text, 120) }}"</p>
+            <div class="testimonial-author">
+              <strong>{{ testimonial.name }}</strong>
+              <span>{{ testimonial.program }}, {{ testimonial.year }}</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section cta-section">
+      <div class="section-container">
+        <div class="cta-content">
+          <h2>Siap Memulai Perjalanan Anda?</h2>
+          <p>Pendaftaran Mahasiswa Baru Tahun Akademik 2025/2026 Sudah Dibuka</p>
+          <div class="cta-buttons">
+            <a routerLink="/admissions" class="btn btn-gold btn-large">Daftar Sekarang</a>
+            <a routerLink="/about" class="btn btn-outline-light btn-large">Hubungi Kami</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

@@ -1,0 +1,134 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Portal Jurnal</h1>
+      <p>Publikasi Ilmiah PSDKU Polinema Lumajang</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Portal Jurnal PSDKU Polinema Lumajang merupakan wadah publikasi ilmiah yang dikelola oleh LPPM untuk menyebarluaskan hasil penelitian dosen dan mahasiswa. Seluruh jurnal telah terindeks SINTA dan dalam proses akreditasi nasional.
+      </p>
+    </section>
+
+    <!-- Jurnal Grid -->
+    <section class="content-section jurnal-section">
+      <h2 class="section-title">
+        <span class="title-icon">📚</span>
+        Jurnal Kami
+      </h2>
+      
+      <div class="jurnal-grid">
+        <div class="jurnal-card" *ngFor="let jurnal of jurnalList; let i = index" [attr.data-index]="i">
+          <div class="jurnal-icon">{{ jurnal.icon }}</div>
+          <h3>{{ jurnal.singkatan }}</h3>
+          <h4>{{ jurnal.nama }}</h4>
+          <p class="jurnal-desc">{{ jurnal.deskripsi }}</p>
+          
+          <div class="jurnal-info">
+            <div class="info-item">
+              <span class="info-label">ISSN:</span>
+              <span class="info-value">{{ jurnal.issn }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Akreditasi:</span>
+              <span class="info-value sinta-badge">{{ jurnal.sinta }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Terbit:</span>
+              <span class="info-value">{{ jurnal.terbit }}</span>
+            </div>
+          </div>
+          
+          <a [href]="jurnal.link" class="btn btn-outline" target="_blank">
+            <span>Kunjungi Jurnal</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="content-section stats-section">
+      <h2 class="section-title">
+        <span class="title-icon">📊</span>
+        Statistik Publikasi
+      </h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats; let i = index" [attr.data-index]="i">
+          <div class="stat-icon">{{ stat.icon }}</div>
+          <div class="stat-number">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panduan Penulis -->
+    <section class="content-section panduan-section">
+      <h2 class="section-title">
+        <span class="title-icon">📝</span>
+        Panduan Submit Artikel
+      </h2>
+      
+      <p class="panduan-intro">Untuk submit artikel, silakan ikuti langkah-langkah berikut:</p>
+      
+      <div class="panduan-timeline">
+        <div class="panduan-item" *ngFor="let panduan of panduanSteps; let i = index" [attr.data-index]="i">
+          <div class="panduan-number">{{ panduan.step }}</div>
+          <div class="panduan-content">
+            <h4>{{ panduan.title }}</h4>
+            <p>{{ panduan.description }}</p>
+          </div>
+          <div class="panduan-connector" *ngIf="i < panduanSteps.length - 1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Template -->
+    <section class="content-section download-section">
+      <div class="download-box">
+        <div class="download-icon">📄</div>
+        <div class="download-content">
+          <h3>Download Template & Pedoman Penulisan</h3>
+          <p>Template penulisan artikel dalam format Microsoft Word dan pedoman penulisan lengkap untuk penulis.</p>
+          <div class="download-buttons">
+            <a href="#" class="btn btn-primary">
+              <span>📥 Template Artikel (.docx)</span>
+            </a>
+            <a href="#" class="btn btn-outline">
+              <span>📖 Pedoman Penulisan (PDF)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="content-section contact-section">
+      <div class="contact-box">
+        <h3>Butuh Bantuan?</h3>
+        <p>Hubungi tim redaksi jurnal jika ada pertanyaan seputar proses submit atau publikasi artikel.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <span>jurnal&#64;polinema.ac.id</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>(0341) 404424 ext. 300</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

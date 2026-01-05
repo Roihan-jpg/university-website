@@ -1,0 +1,154 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Berita & Informasi</h1>
+      <p>Update terkini seputar kampus PSDKU Polinema Lumajang</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    <!-- Intro Section -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Ikuti perkembangan terbaru, berita, dan informasi seputar kegiatan
+        akademik, kemahasiswaan, serta pencapaian PSDKU Polinema Lumajang. Tetap
+        terhubung dengan kami untuk mendapatkan update terkini.
+      </p>
+    </section>
+
+    <!-- Loading State -->
+    <section class="content-section" *ngIf="loading">
+      <div class="loading-section">
+        <div class="loading-spinner-large"></div>
+        <p class="loading-text">Memuat berita terbaru...</p>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section class="content-section" *ngIf="!loading && news.length === 0">
+      <div class="empty-state-box">
+        <div class="empty-icon">📰</div>
+        <h3>Belum Ada Berita</h3>
+        <p>
+          Kami akan segera mengupdate berita terbaru untuk Anda. Silakan kembali
+          lagi nanti.
+        </p>
+      </div>
+    </section>
+
+    <!-- News Grid Section -->
+    <section
+      class="content-section news-grid-section"
+      *ngIf="!loading && news.length > 0"
+    >
+      <h2 class="section-title">
+        <span class="title-icon">📰</span>
+        Berita Terkini
+      </h2>
+
+      <div class="news-grid">
+        <article
+          class="news-card-modern"
+          *ngFor="let item of news; let i = index"
+          [attr.data-index]="i"
+          [routerLink]="['/news-events', item.id]"
+        >
+          <!-- Image Section -->
+          <div class="news-image-container">
+            <div class="news-image-wrapper">
+              <img
+                *ngIf="item.image"
+                [src]="item.image"
+                [alt]="item.title"
+                loading="lazy"
+              />
+              <div class="news-image-placeholder" *ngIf="!item.image">
+                <span class="placeholder-icon">📰</span>
+              </div>
+              <div class="news-image-overlay"></div>
+            </div>
+
+            <!-- Category Badge -->
+            <div class="news-category-badge">
+              {{ item.category === "news" ? "Berita" : "Event" }}
+            </div>
+
+            <!-- Date Badge -->
+            <div class="news-date-badge">
+              <span class="date-icon">📅</span>
+              <span>{{ formatDate(item.date) }}</span>
+            </div>
+          </div>
+
+          <!-- Content Section -->
+          <div class="news-content-box">
+            <h3 class="news-title-modern">{{ item.title }}</h3>
+
+            <p class="news-description">
+              {{
+                item.shortDescription ||
+                  item.shortDescription ||
+                  "Baca berita lengkap untuk informasi lebih detail."
+              }}
+            </p>
+
+            <!-- Meta Info -->
+            <div class="news-meta-info" *ngIf="item.author || item.views">
+              <div class="meta-item-small" *ngIf="item.author">
+                <span class="meta-icon">✍️</span>
+                <span>{{ item.author }}</span>
+              </div>
+              <div class="meta-item-small" *ngIf="item.views">
+                <span class="meta-icon">👁️</span>
+                <span>{{ item.views }} views</span>
+              </div>
+            </div>
+
+            <!-- Read More Button -->
+            <div class="news-action">
+              <span class="read-more-link">
+                <span>Baca Selengkapnya</span>
+                <span class="arrow-icon">→</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section
+      class="content-section cta-news-section"
+      *ngIf="!loading && news.length > 0"
+    >
+      <div class="cta-news-box">
+        <div class="cta-icon">🔔</div>
+        <div class="cta-content">
+          <h3>Ingin Update Terbaru?</h3>
+          <p>
+            Follow media sosial kami untuk mendapatkan informasi dan berita
+            terkini seputar kampus.
+          </p>
+          <div class="cta-social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <span class="social-icon">📘</span>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <span class="social-icon">📷</span>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+              <span class="social-icon">🐦</span>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <span class="social-icon">📺</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

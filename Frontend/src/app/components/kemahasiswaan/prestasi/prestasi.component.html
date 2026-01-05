@@ -1,0 +1,268 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Prestasi Mahasiswa</h1>
+      <p>Capaian Gemilang Mahasiswa PSDKU Polinema Lumajang</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- INTRO SECTION -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Mahasiswa PSDKU Polinema Lumajang terus mengukir prestasi gemilang di berbagai bidang, baik akademik maupun non-akademik. Pencapaian ini menjadi bukti kualitas pendidikan dan pembinaan mahasiswa yang komprehensif, serta dedikasi dalam mengembangkan potensi diri.
+      </p>
+    </section>
+
+    <!-- STATISTICS SECTION -->
+    <section class="stats-prestasi-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">📊</span>
+        Statistik Prestasi 2024
+      </h2>
+      
+      <div class="stats-prestasi-grid">
+        <div class="stat-prestasi-card" *ngFor="let stat of statistics; let i = index" [attr.data-index]="i">
+          <div class="stat-prestasi-icon" [style.background]="stat.gradient">{{ stat.icon }}</div>
+          <div class="stat-prestasi-number">{{ stat.number }}</div>
+          <div class="stat-prestasi-label">{{ stat.label }}</div>
+          <div class="stat-prestasi-desc">{{ stat.description }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESTASI KATEGORI -->
+    <section class="category-prestasi-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">🎯</span>
+        Prestasi Berdasarkan Kategori
+      </h2>
+      
+      <div class="category-tabs">
+        <button 
+          *ngFor="let cat of categoryTabs; let i = index"
+          class="tab-button"
+          [class.active]="activeCategory === cat.id"
+          (click)="setActiveCategory(cat.id)"
+          [attr.data-index]="i">
+          <span class="tab-icon">{{ cat.icon }}</span>
+          <span class="tab-text">{{ cat.name }}</span>
+        </button>
+      </div>
+
+      <div class="tab-content">
+        <!-- Akademik Tab -->
+        <div class="tab-pane" *ngIf="activeCategory === 'akademik'">
+          <div class="prestasi-grid">
+            <div class="prestasi-card" *ngFor="let prestasi of prestasiAkademik; let i = index" [attr.data-index]="i">
+              <div class="prestasi-ribbon" [style.background-color]="prestasi.ribbonColor">
+                {{ prestasi.tingkat }}
+              </div>
+              <div class="prestasi-medal">{{ prestasi.medal }}</div>
+              <div class="prestasi-body">
+                <h3>{{ prestasi.judul }}</h3>
+                <div class="prestasi-meta">
+                  <span class="meta-item"><strong>🏆 Juara:</strong> {{ prestasi.juara }}</span>
+                  <span class="meta-item"><strong>📅 Tahun:</strong> {{ prestasi.tahun }}</span>
+                  <span class="meta-item"><strong>📍 Tempat:</strong> {{ prestasi.tempat }}</span>
+                </div>
+                <div class="prestasi-achievers">
+                  <strong>👥 Peserta:</strong>
+                  <ul>
+                    <li *ngFor="let nama of prestasi.peserta">{{ nama }}</li>
+                  </ul>
+                </div>
+                <div class="prestasi-footer">
+                  <span class="pembimbing">👨‍🏫 {{ prestasi.pembimbing }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Olahraga Tab -->
+        <div class="tab-pane" *ngIf="activeCategory === 'olahraga'">
+          <div class="prestasi-grid">
+            <div class="prestasi-card" *ngFor="let prestasi of prestasiOlahraga; let i = index" [attr.data-index]="i">
+              <div class="prestasi-ribbon" [style.background-color]="prestasi.ribbonColor">
+                {{ prestasi.tingkat }}
+              </div>
+              <div class="prestasi-medal">{{ prestasi.medal }}</div>
+              <div class="prestasi-body">
+                <h3>{{ prestasi.judul }}</h3>
+                <div class="prestasi-meta">
+                  <span class="meta-item"><strong>🏆 Juara:</strong> {{ prestasi.juara }}</span>
+                  <span class="meta-item"><strong>📅 Tahun:</strong> {{ prestasi.tahun }}</span>
+                  <span class="meta-item"><strong>📍 Tempat:</strong> {{ prestasi.tempat }}</span>
+                </div>
+                <div class="prestasi-achievers">
+                  <strong>👥 Peserta:</strong>
+                  <ul>
+                    <li *ngFor="let nama of prestasi.peserta">{{ nama }}</li>
+                  </ul>
+                </div>
+                <div class="prestasi-footer">
+                  <span class="pembimbing">👨‍🏫 {{ prestasi.pembimbing }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seni & Budaya Tab -->
+        <div class="tab-pane" *ngIf="activeCategory === 'seni'">
+          <div class="prestasi-grid">
+            <div class="prestasi-card" *ngFor="let prestasi of prestasiSeni; let i = index" [attr.data-index]="i">
+              <div class="prestasi-ribbon" [style.background-color]="prestasi.ribbonColor">
+                {{ prestasi.tingkat }}
+              </div>
+              <div class="prestasi-medal">{{ prestasi.medal }}</div>
+              <div class="prestasi-body">
+                <h3>{{ prestasi.judul }}</h3>
+                <div class="prestasi-meta">
+                  <span class="meta-item"><strong>🏆 Juara:</strong> {{ prestasi.juara }}</span>
+                  <span class="meta-item"><strong>📅 Tahun:</strong> {{ prestasi.tahun }}</span>
+                  <span class="meta-item"><strong>📍 Tempat:</strong> {{ prestasi.tempat }}</span>
+                </div>
+                <div class="prestasi-achievers">
+                  <strong>👥 Peserta:</strong>
+                  <ul>
+                    <li *ngFor="let nama of prestasi.peserta">{{ nama }}</li>
+                  </ul>
+                </div>
+                <div class="prestasi-footer">
+                  <span class="pembimbing">👨‍🏫 {{ prestasi.pembimbing }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teknologi Tab -->
+        <div class="tab-pane" *ngIf="activeCategory === 'teknologi'">
+          <div class="prestasi-grid">
+            <div class="prestasi-card" *ngFor="let prestasi of prestasiTeknologi; let i = index" [attr.data-index]="i">
+              <div class="prestasi-ribbon" [style.background-color]="prestasi.ribbonColor">
+                {{ prestasi.tingkat }}
+              </div>
+              <div class="prestasi-medal">{{ prestasi.medal }}</div>
+              <div class="prestasi-body">
+                <h3>{{ prestasi.judul }}</h3>
+                <div class="prestasi-meta">
+                  <span class="meta-item"><strong>🏆 Juara:</strong> {{ prestasi.juara }}</span>
+                  <span class="meta-item"><strong>📅 Tahun:</strong> {{ prestasi.tahun }}</span>
+                  <span class="meta-item"><strong>📍 Tempat:</strong> {{ prestasi.tempat }}</span>
+                </div>
+                <div class="prestasi-achievers">
+                  <strong>👥 Peserta:</strong>
+                  <ul>
+                    <li *ngFor="let nama of prestasi.peserta">{{ nama }}</li>
+                  </ul>
+                </div>
+                <div class="prestasi-footer">
+                  <span class="pembimbing">👨‍🏫 {{ prestasi.pembimbing }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALL OF FAME -->
+    <section class="hall-of-fame-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">🌟</span>
+        Hall of Fame
+      </h2>
+      
+      <div class="hall-of-fame-grid">
+        <div class="fame-card" *ngFor="let student of hallOfFame; let i = index" [attr.data-index]="i">
+          <div class="fame-header" [style.background]="student.gradient">
+            <div class="fame-avatar">{{ student.avatar }}</div>
+            <div class="fame-crown">👑</div>
+          </div>
+          <div class="fame-body">
+            <h3>{{ student.nama }}</h3>
+            <p class="fame-prodi">{{ student.prodi }}</p>
+            <div class="fame-achievements">
+              <strong>Prestasi Unggulan:</strong>
+              <ul>
+                <li *ngFor="let achievement of student.achievements">{{ achievement }}</li>
+              </ul>
+            </div>
+            <div class="fame-quote">
+              <span class="quote-mark">❝</span>
+              <p>{{ student.quote }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENT TIMELINE -->
+    <section class="timeline-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">📅</span>
+        Timeline Prestasi 2024
+      </h2>
+      
+      <div class="achievement-timeline">
+        <div class="timeline-milestone" *ngFor="let milestone of timelinePrestasi; let i = index" [attr.data-index]="i">
+          <div class="milestone-date">
+            <span class="month">{{ milestone.month }}</span>
+            <span class="year">{{ milestone.year }}</span>
+          </div>
+          <div class="milestone-marker">
+            <div class="marker-dot"></div>
+          </div>
+          <div class="milestone-content">
+            <div class="milestone-icon">{{ milestone.icon }}</div>
+            <h3>{{ milestone.title }}</h3>
+            <p>{{ milestone.description }}</p>
+            <div class="milestone-tags">
+              <span *ngFor="let tag of milestone.tags">{{ tag }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT SECTION -->
+    <section class="support-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">💪</span>
+        Dukungan Untuk Berprestasi
+      </h2>
+      
+      <div class="support-grid">
+        <div class="support-card" *ngFor="let support of supports; let i = index" [attr.data-index]="i">
+          <div class="support-icon-wrapper">
+            <div class="support-icon">{{ support.icon }}</div>
+          </div>
+          <h3>{{ support.title }}</h3>
+          <p>{{ support.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-prestasi-section">
+      <div class="cta-prestasi-card">
+        <div class="cta-prestasi-icon">🏆</div>
+        <h2>Raih Prestasimu Bersama Kami!</h2>
+        <p>Bergabunglah dengan mahasiswa berprestasi lainnya dan wujudkan potensi terbaikmu di PSDKU Polinema Lumajang</p>
+        <div class="cta-prestasi-buttons">
+          <a href="#" class="btn btn-primary">Daftar Kompetisi</a>
+          <a href="#" class="btn btn-secondary">Lihat Agenda</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>

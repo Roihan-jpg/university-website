@@ -1,0 +1,912 @@
+/* Intro Section */
+.intro-section {
+  margin-bottom: 60px;
+  animation: fadeInUp 0.8s ease;
+}
+
+.intro-box {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--light-gray);
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(30, 58, 138, 0.05) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+.intro-icon {
+  font-size: 80px;
+  flex-shrink: 0;
+  animation: bounce 2s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-content {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-content h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin: 0 0 20px 0;
+}
+
+.intro-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--gray);
+  margin-bottom: 15px;
+}
+
+.intro-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Section Title Center */
+.section-title-center {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  text-align: center;
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  animation: fadeInDown 1s ease;
+}
+
+.title-icon {
+  font-size: 42px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* ========== AKREDITASI INSTITUSI ========== */
+.institusi-section {
+  margin: 80px 0;
+  animation: fadeInUp 1s ease 0.3s backwards;
+}
+
+.institusi-card {
+  background-color: var(--white);
+  /* CHANGED: terapkan visual hover ke default (non-clickable) */
+  border: 3px solid var(--blue-primary); /* dulu hover: border-color */
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  /* CHANGED: pakai shadow hover sebagai default (tanpa transform) */
+  box-shadow: 0 25px 50px rgba(30, 58, 138, 0.2);
+  /* CHANGED: hapus transition karena hover dihapus & tidak ada state interaktif */
+}
+
+/* CHANGED: .institusi-card:hover dihapus (non-clickable). */
+
+.institusi-header {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+  padding: 50px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.institusi-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+  animation: rotate 15s linear infinite;
+}
+
+.akreditasi-badge-large {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.badge-ring {
+  width: 180px;
+  height: 180px;
+  border: 8px solid var(--gold-accent);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.badge-ring::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  right: -15px;
+  bottom: -15px;
+  border: 3px solid var(--gold-accent);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.badge-content {
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-light) 100%);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 40px rgba(245, 158, 11, 0.5);
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+}
+
+.badge-grade {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--blue-dark);
+  line-height: 1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.badge-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue-dark);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.institusi-info {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.institusi-info h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 10px 0;
+}
+
+.institusi-subtitle {
+  font-size: 16px;
+  color: var(--cream);
+  margin: 0;
+}
+
+.institusi-details {
+  padding: 40px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  /* CHANGED: terapkan visual hover ke default (non-clickable) */
+  background-color: var(--white);              /* dulu hover */
+  border-left: 4px solid var(--gold-accent);   /* dulu hover: border-left-color */
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);                /* dulu hover */
+  /* CHANGED: hapus transition karena hover dihapus & tidak ada state interaktif */
+}
+
+/* CHANGED: .detail-item:hover dihapus (non-clickable). */
+
+.detail-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.detail-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.detail-label {
+  font-size: 13px;
+  color: var(--gray);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 15px;
+  color: var(--black);
+  font-weight: 500;
+}
+
+/* ========== PRODI AKREDITASI ========== */
+.prodi-akreditasi-section {
+  margin: 80px 0;
+  animation: fadeInUp 1s ease 0.5s backwards;
+}
+
+.prodi-akreditasi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.prodi-akreditasi-card {
+  background-color: var(--white);
+  /* CHANGED: terapkan visual hover ke default (non-clickable) */
+  border: 2px solid var(--blue-primary); /* dulu hover: border-color */
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  box-shadow: var(--shadow-xl);          /* dulu hover */
+  /* CHANGED: hapus transition karena hover dihapus & tidak ada state interaktif */
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: zoomIn 0.8s ease forwards;
+}
+
+.prodi-akreditasi-card:nth-child(1) { animation-delay: 0.7s; }
+.prodi-akreditasi-card:nth-child(2) { animation-delay: 0.9s; }
+.prodi-akreditasi-card:nth-child(3) { animation-delay: 1.1s; }
+.prodi-akreditasi-card:nth-child(4) { animation-delay: 1.3s; }
+
+.prodi-akreditasi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 58, 138, 0.05),
+    transparent
+  );
+  /* CHANGED: transition dihapus karena hover pseudo-element dihapus */
+}
+
+/* CHANGED:
+  - .prodi-akreditasi-card:hover dihapus (non-clickable).
+  - .prodi-akreditasi-card:hover::before dihapus (mengubah posisi/gerak).
+*/
+
+.prodi-badge-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.akreditasi-badge {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-light) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.prodi-icon {
+  font-size: 56px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.prodi-akreditasi-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.prodi-jenjang {
+  font-size: 14px;
+  color: var(--gray);
+  margin: 0 0 20px 0;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--light-gray);
+}
+
+.prodi-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.prodi-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  /* CHANGED: terapkan visual hover ke default (non-clickable) */
+  background-color: var(--blue-primary); /* dulu hover */
+  border-radius: var(--radius-md);
+  /* CHANGED: hapus transition karena hover dihapus & tidak ada state interaktif */
+}
+
+/* CHANGED: pindahkan warna hover label/value ke default, tanpa mengubah posisi */
+.prodi-detail-item .detail-label,
+.prodi-detail-item .detail-value {
+  color: var(--white); /* dulu hover */
+}
+
+/* CHANGED:
+  - .prodi-detail-item:hover dihapus (non-clickable).
+  - transform translateX dihapus (aturan: posisi tetap default).
+  - aturan hover untuk .detail-label/.detail-value dipindah ke default (lihat di atas).
+*/
+
+.btn-certificate {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-light) 100%);
+  color: var(--blue-dark);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* KEEP: button = interactive */
+.btn-certificate:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-accent) 100%);
+}
+
+.btn-certificate span {
+  font-size: 20px;
+}
+
+/* ========== IMPORTANCE SECTION ========== */
+.importance-section {
+  margin: 80px 0;
+  padding: 60px;
+  background-color: var(--cream);
+  border-radius: var(--radius-xl);
+  animation: fadeInUp 1s ease 0.7s backwards;
+}
+
+.importance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.importance-card {
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  /* CHANGED: terapkan visual hover ke default (non-clickable) */
+  border: 2px solid var(--blue-primary); /* dulu hover: border-color */
+  box-shadow: var(--shadow-lg);          /* dulu hover */
+  text-align: center;
+  /* CHANGED: hapus transition karena hover dihapus & tidak ada state interaktif */
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.importance-card:nth-child(1) { animation-delay: 0.9s; }
+.importance-card:nth-child(2) { animation-delay: 1s; }
+.importance-card:nth-child(3) { animation-delay: 1.1s; }
+.importance-card:nth-child(4) { animation-delay: 1.2s; }
+.importance-card:nth-child(5) { animation-delay: 1.3s; }
+.importance-card:nth-child(6) { animation-delay: 1.4s; }
+
+/* CHANGED:
+  - .importance-card:hover dihapus (non-clickable, ada transform).
+*/
+
+.importance-icon {
+  font-size: 56px;
+  margin-bottom: 20px;
+  display: block;
+  /* CHANGED: transition transform dihapus karena hover transform dihapus */
+}
+
+/* CHANGED: .importance-card:hover .importance-icon dihapus (transform/movement) */
+
+.importance-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  /* CHANGED: terapkan warna hover ke default (non-clickable) */
+  color: var(--gold-accent); /* dulu hover */
+  margin: 0 0 15px 0;
+  /* CHANGED: transition color dihapus karena hover dihapus */
+}
+
+/* CHANGED: .importance-card:hover h3 dihapus (hover-only color change sudah jadi default) */
+
+.importance-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--gray);
+  margin: 0;
+}
+
+/* ========== CERTIFICATION SECTION ========== */
+.certification-section {
+  margin: 80px 0;
+  animation: fadeInUp 1s ease 0.8s backwards;
+}
+
+.certification-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.certification-card {
+  background-color: var(--white);
+  /* CHANGED: terapkan visual hover ke default (non-clickable) */
+  border: 2px solid var(--gold-accent); /* dulu hover: border-color */
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  box-shadow: var(--shadow-xl);         /* dulu hover */
+  /* CHANGED: hapus transition karena hover dihapus & tidak ada state interaktif */
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: slideInUp 0.8s ease forwards;
+}
+
+.certification-card:nth-child(1) { animation-delay: 1s; }
+.certification-card:nth-child(2) { animation-delay: 1.1s; }
+.certification-card:nth-child(3) { animation-delay: 1.2s; }
+.certification-card:nth-child(4) { animation-delay: 1.3s; }
+
+.certification-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 40%,
+    rgba(245, 158, 11, 0.1) 50%,
+    transparent 60%
+  );
+  transform: rotate(45deg);
+  /* CHANGED: transition dihapus karena hover ::before dihapus (transform/movement) */
+}
+
+/* CHANGED:
+  - .certification-card:hover dihapus (non-clickable, ada transform).
+  - .certification-card:hover::before dihapus (transform/movement).
+*/
+
+.cert-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--light-gray);
+}
+
+.cert-icon {
+  font-size: 48px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.cert-status {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-light) 100%);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.certification-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  /* CHANGED: terapkan warna hover ke default (non-clickable) */
+  color: var(--gold-accent); /* dulu hover */
+  margin: 0 0 15px 0;
+  /* CHANGED: transition color dihapus karena hover dihapus */
+}
+
+/* CHANGED: .certification-card:hover h3 dihapus (hover-only color change sudah jadi default) */
+
+.certification-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--gray);
+  margin: 0 0 15px 0;
+}
+
+.cert-year {
+  font-size: 13px;
+  color: var(--blue-primary);
+  font-weight: 600;
+  padding: 10px 15px;
+  background-color: var(--cream);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+/* ========== TARGET SECTION ========== */
+.target-section {
+  margin: 80px 0 0 0;
+  animation: fadeInUp 1s ease 0.9s backwards;
+}
+
+.target-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.target-intro {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--gray);
+  text-align: center;
+  margin-bottom: 50px;
+  padding: 25px;
+  background-color: var(--cream);
+  border-radius: var(--radius-lg);
+}
+
+.target-timeline {
+  position: relative;
+  padding-left: 80px;
+}
+
+.target-timeline::before {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(
+    180deg,
+    var(--blue-primary) 0%,
+    var(--gold-accent) 100%
+  );
+}
+
+.target-item {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 50px;
+  position: relative;
+  opacity: 0;
+  animation: slideInRight 0.8s ease forwards;
+}
+
+.target-item:nth-child(1) { animation-delay: 1.1s; }
+.target-item:nth-child(2) { animation-delay: 1.3s; }
+.target-item:nth-child(3) { animation-delay: 1.5s; }
+
+.target-year {
+  position: absolute;
+  left: -80px;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.year-number {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--blue-primary);
+  background-color: var(--white);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 4px solid var(--blue-primary);
+  box-shadow: 0 5px 15px rgba(30, 58, 138, 0.2);
+  position: relative;
+  z-index: 2;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.target-card {
+  flex: 1;
+  background-color: var(--white);
+  padding: 30px;
+  border: 2px solid var(--light-gray);
+  /* CHANGED: terapkan visual hover ke default (non-clickable) */
+  border-left: 5px solid var(--gold-accent); /* dulu hover: border-left-color */
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);               /* dulu hover */
+  /* CHANGED: hapus transition karena hover dihapus & tidak ada state interaktif */
+}
+
+/* CHANGED: .target-card:hover dihapus (non-clickable, ada transform). */
+
+.target-card h4 {
+  font-size: 20px;
+  font-weight: 700;
+  /* CHANGED: terapkan warna hover ke default (non-clickable) */
+  color: var(--gold-accent); /* dulu hover */
+  margin: 0 0 15px 0;
+  /* CHANGED: transition color dihapus karena hover dihapus */
+}
+
+/* CHANGED: .target-card:hover h4 dihapus (hover-only color change sudah jadi default) */
+
+.target-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--gray);
+  margin: 0 0 20px 0;
+}
+
+.target-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-bar {
+  height: 12px;
+  background-color: var(--light-gray);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-primary) 0%, var(--gold-accent) 100%);
+  border-radius: var(--radius-full);
+  transition: width 1s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: var(--blue-primary);
+  font-weight: 600;
+}
+
+/* ========== KEYFRAMES ANIMATIONS ========== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .intro-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .institusi-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .prodi-akreditasi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title-center {
+    font-size: 28px;
+  }
+
+  .intro-content h2 {
+    font-size: 24px;
+  }
+
+  .institusi-header {
+    padding: 30px 20px;
+  }
+
+  .akreditasi-badge-large {
+    transform: scale(0.8);
+  }
+
+  .importance-section {
+    padding: 30px 20px;
+  }
+
+  .target-timeline {
+    padding-left: 0;
+  }
+
+  .target-timeline::before {
+    display: none;
+  }
+
+  .target-year {
+    position: static;
+    margin-bottom: 15px;
+  }
+
+  .target-item {
+    flex-direction: column;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

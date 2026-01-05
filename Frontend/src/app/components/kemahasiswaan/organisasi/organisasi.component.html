@@ -1,0 +1,202 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <h1>Organisasi Mahasiswa</h1>
+      <p>Wadah Pengembangan Karakter dan Kepemimpinan</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+  <div class="container">
+    
+    <!-- INTRO SECTION -->
+    <section class="content-section intro-section">
+      <p class="intro-text">
+        Organisasi mahasiswa di PSDKU Polinema Lumajang merupakan wadah untuk mengembangkan potensi, keterampilan kepemimpinan, dan jiwa berorganisasi. Melalui berbagai kegiatan, mahasiswa dapat belajar berkolaborasi, berinovasi, dan berkontribusi untuk kemajuan kampus.
+      </p>
+    </section>
+
+    <!-- ORGANIZATIONAL STRUCTURE -->
+    <section class="org-chart-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">🏛️</span>
+        Struktur Organisasi Kemahasiswaan
+      </h2>
+      
+      <div class="org-chart">
+        <!-- Level 1 - BEM -->
+        <div class="org-level level-1">
+          <div class="org-card org-main">
+            <div class="org-icon">👑</div>
+            <h3>BEM PSDKU Lumajang</h3>
+            <p>Badan Eksekutif Mahasiswa</p>
+            <p class="org-name">Ketua: Muhammad Rizki Pratama</p>
+            <div class="org-shine"></div>
+          </div>
+        </div>
+
+        <!-- Connector Line -->
+        <div class="org-connector vertical-line"></div>
+
+        <!-- Level 2 - Main Organizations -->
+        <div class="org-level level-2">
+          <div class="org-card org-head">
+            <div class="org-badge">Legislatif</div>
+            <div class="org-icon">📋</div>
+            <h3>DPM</h3>
+            <p>Dewan Perwakilan Mahasiswa</p>
+            <p class="org-name">Ketua: Siti Aminah</p>
+            <div class="org-shine"></div>
+          </div>
+        </div>
+
+        <!-- Connector Lines -->
+        <div class="org-connector horizontal-branch"></div>
+
+        <!-- Level 3 - Himpunan -->
+        <div class="org-level level-3">
+          <div class="org-card org-coordinator">
+            <div class="org-icon coord-icon-1">💻</div>
+            <h3>HMJ Teknik Informatika</h3>
+            <p class="org-name">Ketua: Andi Setiawan</p>
+            <div class="org-responsibilities">
+              <span>• Seminar Teknologi</span>
+              <span>• Workshop Coding</span>
+              <span>• Lomba Programming</span>
+            </div>
+          </div>
+
+          <div class="org-card org-coordinator">
+            <div class="org-icon coord-icon-2">💼</div>
+            <h3>HMJ Akuntansi</h3>
+            <p class="org-name">Ketua: Dewi Lestari</p>
+            <div class="org-responsibilities">
+              <span>• Workshop Perpajakan</span>
+              <span>• Seminar Akuntansi</span>
+              <span>• Pelatihan Audit</span>
+            </div>
+          </div>
+
+          <div class="org-card org-coordinator">
+            <div class="org-icon coord-icon-3">📊</div>
+            <h3>HMJ Manajemen Bisnis</h3>
+            <p class="org-name">Ketua: Budi Santoso</p>
+            <div class="org-responsibilities">
+              <span>• Business Competition</span>
+              <span>• Entrepreneur Talk</span>
+              <span>• Marketing Workshop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN ORGANIZATIONS -->
+    <section class="organizations-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">🎯</span>
+        Organisasi Utama
+      </h2>
+      
+      <div class="org-grid">
+        <div class="org-detail-card" *ngFor="let org of mainOrganizations; let i = index" [attr.data-index]="i">
+          <div class="org-detail-header" [style.background]="org.color">
+            <div class="org-detail-icon">{{ org.icon }}</div>
+            <div class="org-badge-detail">{{ org.kategori }}</div>
+          </div>
+          <div class="org-detail-body">
+            <h3>{{ org.nama }}</h3>
+            <p class="org-tagline">{{ org.tagline }}</p>
+            <p class="org-desc">{{ org.deskripsi }}</p>
+            
+            <div class="org-leader">
+              <strong>Ketua Umum:</strong>
+              <p>{{ org.ketua }}</p>
+            </div>
+
+            <div class="org-programs">
+              <strong>Program Kerja:</strong>
+              <ul>
+                <li *ngFor="let program of org.programs">{{ program }}</li>
+              </ul>
+            </div>
+
+            <div class="org-contact">
+              <span>{{ org.contact }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIMPUNAN MAHASISWA JURUSAN -->
+    <section class="hmj-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">🎓</span>
+        Himpunan Mahasiswa Jurusan (HMJ)
+      </h2>
+      
+      <div class="hmj-grid">
+        <div class="hmj-card" *ngFor="let hmj of himpunans; let i = index" [attr.data-index]="i">
+          <div class="hmj-header">
+            <div class="hmj-icon">{{ hmj.icon }}</div>
+            <h3>{{ hmj.nama }}</h3>
+            <p class="hmj-prodi">{{ hmj.prodi }}</p>
+          </div>
+          <div class="hmj-body">
+            <div class="hmj-motto">
+              <span class="quote-icon">❝</span>
+              <p>{{ hmj.motto }}</p>
+            </div>
+            <div class="hmj-info">
+              <div class="info-item">
+                <strong>Ketua:</strong>
+                <span>{{ hmj.ketua }}</span>
+              </div>
+              <div class="info-item">
+                <strong>Total Anggota:</strong>
+                <span>{{ hmj.anggota }}</span>
+              </div>
+            </div>
+            <div class="hmj-activities">
+              <strong>Kegiatan Unggulan:</strong>
+              <div class="activity-tags">
+                <span *ngFor="let activity of hmj.activities">{{ activity }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits-section">
+      <h2 class="section-title-center">
+        <span class="title-icon">⭐</span>
+        Manfaat Berorganisasi
+      </h2>
+      
+      <div class="benefits-grid">
+        <div class="benefit-card" *ngFor="let benefit of benefits; let i = index" [attr.data-index]="i">
+          <div class="benefit-icon">{{ benefit.icon }}</div>
+          <h3>{{ benefit.title }}</h3>
+          <p>{{ benefit.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN CTA -->
+    <section class="cta-section">
+      <div class="cta-card">
+        <div class="cta-icon">🚀</div>
+        <h2>Bergabunglah Dengan Kami!</h2>
+        <p>Kembangkan potensi dan wujudkan impianmu bersama organisasi mahasiswa PSDKU Polinema Lumajang</p>
+        <a href="#" class="btn btn-primary">Daftar Sekarang</a>
+      </div>
+    </section>
+
+  </div>
+</main>

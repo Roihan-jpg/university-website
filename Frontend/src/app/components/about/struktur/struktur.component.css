@@ -1,0 +1,901 @@
+/* Intro Section */
+.intro-section {
+  margin-bottom: 50px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.intro-text {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--gray);
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+  border-left: 4px solid var(--blue-primary);
+  border-radius: var(--radius-lg);
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-text::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(30, 58, 138, 0.05),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+/* Section Title Center */
+.section-title-center {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  text-align: center;
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  animation: fadeInDown 1s ease;
+}
+
+.title-icon {
+  font-size: 42px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* ========== ORGANIZATIONAL CHART ========== */
+.org-chart-section {
+  margin: 60px 0;
+  animation: fadeInUp 1s ease 0.3s backwards;
+}
+
+.org-chart {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.org-level {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.org-card {
+  background-color: var(--white);
+  border: 3px solid var(--light-gray);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  text-align: center;
+
+  /* CHANGED: hover dihapus (non-clickable) → transisi tidak diperlukan */
+  /* transition: all var(--transition-normal); */
+
+  position: relative;
+  overflow: hidden;
+
+  /* CHANGED: elemen tidak clickable → jangan tampilkan cursor pointer */
+  cursor: default;
+
+  min-width: 280px;
+  opacity: 0;
+
+  /* CHANGED: terapkan efek hover non-posisi ke default */
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2); /* dulu :hover */
+}
+
+/* CHANGED: .org-card:hover DIHAPUS (tidak clickable)
+.org-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2);
+  border-color: var(--blue-primary);
+}
+*/
+
+/* Staggered Animation for org-cards */
+.level-1 .org-card {
+  animation: zoomIn 0.8s ease 0.5s forwards;
+}
+
+.level-2 .org-card {
+  animation: zoomIn 0.8s ease 0.8s forwards;
+}
+
+.level-3 .org-card:nth-child(1) {
+  animation: slideInLeft 0.8s ease 1.1s forwards;
+}
+
+.level-3 .org-card:nth-child(2) {
+  animation: zoomIn 0.8s ease 1.3s forwards;
+}
+
+.level-3 .org-card:nth-child(3) {
+  animation: slideInRight 0.8s ease 1.5s forwards;
+}
+
+.org-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 70%
+  );
+  transform: rotate(45deg);
+  animation: shine 3s ease-in-out infinite;
+}
+
+.org-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-light) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+
+  /* CHANGED: hover dihapus → transisi tidak diperlukan */
+  /* transition: all var(--transition-normal); */
+
+  /* CHANGED: terapkan efek hover non-posisi ke default */
+  box-shadow: 0 15px 35px rgba(30, 58, 138, 0.5); /* dulu :hover */
+
+  animation: float 3s ease-in-out infinite;
+}
+
+/* CHANGED: .org-card:hover .org-icon DIHAPUS (non-clickable)
+.org-card:hover .org-icon {
+  transform: rotateY(360deg) scale(1.1);
+  box-shadow: 0 15px 35px rgba(30, 58, 138, 0.5);
+}
+*/
+
+/* Main Org Card (Politeknik) */
+.org-main {
+  border-color: var(--gold-accent);
+  border-width: 4px;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, var(--white) 100%);
+}
+
+.org-main .org-icon {
+  background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-light) 100%);
+}
+
+/* Head Org Card (Kepala PSDKU) */
+.org-head {
+  border-color: var(--blue-primary);
+  border-width: 3px;
+}
+
+.org-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: var(--gold-accent);
+  color: var(--blue-dark);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.org-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin: 0 0 10px 0;
+}
+
+.org-card p {
+  font-size: 15px;
+  color: var(--gray);
+  margin: 0;
+}
+
+.org-name {
+  font-weight: 600;
+  color: var(--black) !important;
+  margin-top: 10px;
+}
+
+.org-contact {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid var(--light-gray);
+}
+
+.org-contact span {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+/* Coordinator Cards */
+.org-coordinator {
+  /* CHANGED: terapkan border-color hover ke default (non-clickable) */
+  border-color: var(--gold-accent); /* dulu .org-coordinator:hover */
+}
+
+/* CHANGED: .org-coordinator:hover DIHAPUS (non-clickable)
+.org-coordinator:hover { border-color: var(--gold-accent); }
+*/
+
+.coord-icon-1 {
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+}
+
+.coord-icon-2 {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+}
+
+.coord-icon-3 {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+.org-responsibilities {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid var(--light-gray);
+}
+
+.org-responsibilities span {
+  font-size: 13px;
+  color: var(--gray);
+  text-align: left;
+}
+
+/* Connector Lines */
+.org-connector {
+  height: 40px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.vertical-line {
+  width: 3px;
+  background: linear-gradient(180deg, var(--blue-primary) 0%, var(--gold-accent) 100%);
+  animation: growDown 1s ease 0.6s backwards;
+}
+
+.horizontal-branch {
+  width: 100%;
+  max-width: 800px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-primary) 0%, var(--gold-accent) 50%, var(--blue-primary) 100%);
+  animation: expandHorizontal 1.5s ease 1s backwards;
+}
+
+/* ========== PRODI LEADERSHIP ========== */
+.prodi-leadership-section {
+  margin: 80px 0;
+  animation: fadeInUp 1s ease 0.5s backwards;
+}
+
+.prodi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.prodi-card {
+  background-color: var(--white);
+  border: 2px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  padding: 0;
+
+  /* CHANGED: hover dihapus → transisi tidak diperlukan */
+  /* transition: all var(--transition-normal); */
+
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+
+  /* CHANGED: terapkan efek hover non-posisi ke default */
+  border-color: var(--blue-primary); /* dulu :hover */
+  box-shadow: var(--shadow-xl);      /* dulu :hover */
+}
+
+.prodi-card:nth-child(1) { animation-delay: 0.7s; }
+.prodi-card:nth-child(2) { animation-delay: 0.9s; }
+.prodi-card:nth-child(3) { animation-delay: 1.1s; }
+.prodi-card:nth-child(4) { animation-delay: 1.3s; }
+
+/* CHANGED: .prodi-card:hover DIHAPUS (non-clickable)
+.prodi-card:hover {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-10px);
+}
+*/
+
+.prodi-header {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-light) 100%);
+  padding: 25px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.prodi-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  animation: rotate 15s linear infinite;
+}
+
+.prodi-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+  display: block;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.prodi-badge {
+  display: inline-block;
+  background-color: var(--gold-accent);
+  color: var(--blue-dark);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.prodi-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin: 20px 20px 15px 20px;
+  text-align: center;
+}
+
+.prodi-leaders {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.leader-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+
+  /* CHANGED: terapkan hover non-posisi ke default (non-clickable) */
+  background-color: var(--blue-primary); /* dulu :hover */
+  color: var(--white);                  /* dulu :hover */
+
+  border-radius: var(--radius-md);
+
+  /* CHANGED: hover dihapus → transisi tidak diperlukan */
+  /* transition: all var(--transition-normal); */
+}
+
+/* CHANGED: .leader-item:hover DIHAPUS (non-clickable)
+.leader-item:hover {
+  background-color: var(--blue-primary);
+  color: var(--white);
+  transform: translateX(10px);
+}
+*/
+
+.leader-avatar {
+  width: 50px;
+  height: 50px;
+
+  /* CHANGED: terapkan hover non-posisi ke default (non-clickable) */
+  background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-light) 100%); /* dulu :hover */
+
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+
+  /* CHANGED: hover dihapus → transisi tidak diperlukan */
+  /* transition: all var(--transition-normal); */
+}
+
+/* CHANGED: .leader-item:hover .leader-avatar DIHAPUS (non-clickable)
+.leader-item:hover .leader-avatar {
+  background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-light) 100%);
+  transform: rotate(360deg);
+}
+*/
+
+.leader-info {
+  flex: 1;
+}
+
+.leader-info strong {
+  display: block;
+  font-size: 13px;
+
+  /* CHANGED: terapkan warna hover ke default (non-clickable) */
+  color: var(--gold-accent); /* dulu :hover */
+
+  margin-bottom: 5px;
+
+  /* CHANGED: hover dihapus → transisi tidak diperlukan */
+  /* transition: color var(--transition-normal); */
+}
+
+/* CHANGED: .leader-item:hover .leader-info strong DIHAPUS */
+
+.leader-info p {
+  font-size: 14px;
+
+  /* CHANGED: terapkan warna hover ke default (non-clickable) */
+  color: var(--white); /* dulu :hover */
+
+  margin: 0;
+
+  /* CHANGED: hover dihapus → transisi tidak diperlukan */
+  /* transition: color var(--transition-normal); */
+}
+
+/* CHANGED: .leader-item:hover .leader-info p DIHAPUS */
+
+/* ========== UNIT SECTION ========== */
+.unit-section {
+  margin: 80px 0;
+  padding: 60px;
+  background-color: var(--cream);
+  border-radius: var(--radius-xl);
+  animation: fadeInUp 1s ease 0.6s backwards;
+}
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.unit-card {
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--light-gray);
+
+  /* CHANGED: hover dihapus → transisi tidak diperlukan */
+  /* transition: all var(--transition-normal); */
+
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: zoomIn 0.6s ease forwards;
+
+  /* CHANGED: terapkan efek hover non-posisi ke default (non-clickable) */
+  border-color: var(--blue-primary); /* dulu :hover */
+  box-shadow: var(--shadow-lg);      /* dulu :hover */
+}
+
+.unit-card:nth-child(1) { animation-delay: 0.8s; }
+.unit-card:nth-child(2) { animation-delay: 0.9s; }
+.unit-card:nth-child(3) { animation-delay: 1s; }
+.unit-card:nth-child(4) { animation-delay: 1.1s; }
+.unit-card:nth-child(5) { animation-delay: 1.2s; }
+.unit-card:nth-child(6) { animation-delay: 1.3s; }
+
+.unit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 58, 138, 0.1),
+    transparent
+  );
+
+  /* CHANGED: hover ::before dihapus (gerak left), jadi transition tidak perlu */
+  /* transition: left 0.6s ease; */
+}
+
+/* CHANGED: .unit-card:hover & .unit-card:hover::before DIHAPUS (non-clickable)
+.unit-card:hover {
+  border-color: var(--blue-primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-10px);
+}
+.unit-card:hover::before { left: 100%; }
+*/
+
+.unit-icon {
+  font-size: 56px;
+  margin-bottom: 20px;
+  display: block;
+
+  /* CHANGED: hover transform dihapus → transition tidak perlu */
+  /* transition: transform 0.5s ease; */
+}
+
+/* CHANGED: .unit-card:hover .unit-icon DIHAPUS (transform/movement) */
+
+.unit-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+
+  /* CHANGED: terapkan warna hover ke default (non-clickable) */
+  color: var(--gold-accent); /* dulu :hover */
+
+  margin: 0 0 15px 0;
+
+  /* CHANGED: hover dihapus → transition tidak diperlukan */
+  /* transition: color var(--transition-normal); */
+}
+
+/* CHANGED: .unit-card:hover h3 DIHAPUS */
+
+.unit-head {
+  margin: 15px 0;
+  padding: 15px;
+  background-color: var(--cream);
+  border-left: 3px solid var(--blue-primary);
+  border-radius: var(--radius-md);
+}
+
+.unit-head strong {
+  display: block;
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 5px;
+}
+
+.unit-head p {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  margin: 0;
+}
+
+.unit-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray);
+  margin: 15px 0;
+}
+
+.unit-stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid var(--light-gray);
+  flex-wrap: wrap;
+}
+
+.unit-stats span {
+  font-size: 12px;
+  padding: 6px 12px;
+
+  /* CHANGED: terapkan hover non-posisi ke default (non-clickable) */
+  background-color: var(--gold-accent); /* dulu :hover */
+  color: var(--blue-dark);              /* dulu :hover */
+
+  border-radius: var(--radius-full);
+  font-weight: 600;
+
+  /* CHANGED: hover dihapus → transition tidak diperlukan */
+  /* transition: all var(--transition-normal); */
+}
+
+/* CHANGED: .unit-card:hover .unit-stats span DIHAPUS (transform/movement) */
+
+/* ========== CONTACT INFO ========== */
+.contact-info-section {
+  margin: 60px 0 0 0;
+  animation: fadeInUp 1s ease 0.8s backwards;
+}
+
+.contact-card {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+  padding: 50px;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+.contact-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  display: block;
+  animation: swing 2s ease-in-out infinite;
+}
+
+.contact-card h3 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold-accent);
+  margin: 0 0 30px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+
+  /* CHANGED: terapkan hover non-posisi ke default (non-clickable) */
+  background-color: rgba(255, 255, 255, 0.2); /* dulu :hover */
+  border-color: var(--gold-accent);           /* dulu :hover */
+
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+
+  /* CHANGED: hover dihapus → transition tidak diperlukan */
+  /* transition: all var(--transition-normal); */
+}
+
+/* CHANGED: .contact-item:hover DIHAPUS (non-clickable, transform scale)
+.contact-item:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--gold-accent);
+  transform: scale(1.05);
+}
+*/
+
+.contact-label {
+  font-size: 13px;
+  color: var(--gold-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact-value {
+  font-size: 16px;
+  color: var(--white);
+  font-weight: 500;
+}
+
+/* ========== KEYFRAMES ANIMATIONS ========== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes swing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes growDown {
+  from {
+    height: 0;
+  }
+  to {
+    height: 40px;
+  }
+}
+
+@keyframes expandHorizontal {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .org-level {
+    flex-direction: column;
+  }
+
+  .prodi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .unit-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title-center {
+    font-size: 28px;
+  }
+
+  .org-card {
+    min-width: 100%;
+  }
+
+  .unit-section {
+    padding: 30px 20px;
+  }
+
+  .contact-card {
+    padding: 30px 20px;
+  }
+
+  .contact-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
